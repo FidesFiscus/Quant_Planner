@@ -8,20 +8,23 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Hide Streamlit default UI for cleaner look
+# Clean Streamlit chrome for fullscreen HTML experience
 st.markdown("""
 <style>
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    header {visibility: hidden;}
-    .stApp {background-color: #06080C;}
+    #MainMenu, footer, header {visibility: hidden;}
+    .stApp {background-color: #09090B;}
+    [data-testid="stAppViewBlockContainer"] {padding: 0 !important; max-width: 100% !important;}
     .block-container {padding: 0 !important; max-width: 100% !important;}
-    iframe {border: none !important;}
+    [data-testid="stVerticalBlock"] {gap: 0 !important;}
+    iframe {border: none !important; width: 100% !important;}
 </style>
 """, unsafe_allow_html=True)
 
-# Load and render the HTML planner
+# Load HTML
 html_path = Path(__file__).parent / "quant_planner.html"
 html_content = html_path.read_text(encoding="utf-8")
 
-st.components.v1.html(html_content, height=900, scrolling=True)
+# Render full-height embedded HTML
+# localStorage persists in the browser per-origin, so progress
+# is retained across sessions on the same device/browser
+st.components.v1.html(html_content, height=920, scrolling=True)
