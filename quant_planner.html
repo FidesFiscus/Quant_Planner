@@ -3,237 +3,602 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quant Developer Mastery Planner</title>
+<title>Quant Dev Mastery Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ease:cubic-bezier(.4,0,.2,1);--r:10px;--rs:6px;--fb:'Instrument Sans',sans-serif;--fm:'DM Mono',monospace;--sw:240px}
-[data-theme="dark"]{--bg0:#09090B;--bg1:#111114;--bg2:#19191E;--bg3:#222228;--bgh:#26262E;--bd:#2A2A33;--bdb:#333340;--t1:#ECECEF;--t2:#A1A1AA;--t3:#71717A;--t4:#52525B;--acc:#22D3EE;--accd:rgba(34,211,238,.10);--accm:rgba(34,211,238,.20);--grn:#34D399;--grnd:rgba(52,211,153,.10);--blu:#60A5FA;--blud:rgba(96,165,250,.10);--amb:#FBBF24;--ambd:rgba(251,191,36,.10);--ros:#FB7185;--rosd:rgba(251,113,133,.10);--vio:#A78BFA;--viod:rgba(167,139,250,.10);--eme:#34D399;--emed:rgba(52,211,153,.10);--sh:0 1px 3px rgba(0,0,0,.4)}
-[data-theme="light"]{--bg0:#FAFAFA;--bg1:#FFFFFF;--bg2:#F4F4F5;--bg3:#E4E4E7;--bgh:#F0F0F3;--bd:#E4E4E7;--bdb:#D4D4D8;--t1:#18181B;--t2:#52525B;--t3:#71717A;--t4:#A1A1AA;--acc:#0891B2;--accd:rgba(8,145,178,.07);--accm:rgba(8,145,178,.14);--grn:#059669;--grnd:rgba(5,150,105,.07);--blu:#2563EB;--blud:rgba(37,99,235,.07);--amb:#D97706;--ambd:rgba(217,119,6,.07);--ros:#E11D48;--rosd:rgba(225,29,72,.07);--vio:#7C3AED;--viod:rgba(124,58,237,.07);--eme:#059669;--emed:rgba(5,150,105,.07);--sh:0 1px 3px rgba(0,0,0,.06)}
+:root{--e:cubic-bezier(.4,0,.2,1);--r:10px;--rs:6px;--fb:'Instrument Sans',sans-serif;--fm:'DM Mono',monospace;--sw:228px}
+[data-theme="dark"]{
+--b0:#08090D;--b1:#10121A;--b2:#181B25;--b3:#20242F;--bh:#282D3A;--bd:#282D3A;--bdb:#363C4D;
+--t1:#EAECF2;--t2:#9DA3B3;--t3:#6E7486;--t4:#4D5364;
+--ac:#2DD4BF;--acd:rgba(45,212,191,.10);--acm:rgba(45,212,191,.20);
+--bl:#60A5FA;--bld:rgba(96,165,250,.10);--am:#FBBF24;--amd:rgba(251,191,36,.10);
+--ro:#FB7185;--rod:rgba(251,113,133,.10);--vi:#A78BFA;--vid:rgba(167,139,250,.10);
+--em:#34D399;--emd:rgba(52,211,153,.10);--or:#FB923C;--ord:rgba(251,146,60,.10);
+--ck:#2DD4BF;
+}
+[data-theme="light"]{
+--b0:#F4F5F7;--b1:#FFFFFF;--b2:#EEEEF2;--b3:#E0E0E8;--bh:#E8E8EE;--bd:#D4D4DC;--bdb:#C0C0CC;
+--t1:#14162B;--t2:#454766;--t3:#70728A;--t4:#9597AE;
+--ac:#0D9488;--acd:rgba(13,148,136,.08);--acm:rgba(13,148,136,.16);
+--bl:#2563EB;--bld:rgba(37,99,235,.08);--am:#A16207;--amd:rgba(161,98,7,.08);
+--ro:#BE123C;--rod:rgba(190,18,60,.08);--vi:#6D28D9;--vid:rgba(109,40,217,.08);
+--em:#047857;--emd:rgba(4,120,87,.08);--or:#C2410C;--ord:rgba(194,65,12,.08);
+--ck:#0D9488;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{font-size:14px;scroll-behavior:smooth}
-body{background:var(--bg0);color:var(--t1);font-family:var(--fb);line-height:1.55;transition:background .3s var(--ease),color .3s var(--ease);overflow-x:hidden}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bdb);border-radius:4px}
+html{font-size:13.5px;scroll-behavior:smooth}
+body{background:var(--b0);color:var(--t1);font-family:var(--fb);line-height:1.5;transition:background .3s var(--e),color .3s var(--e)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--b0);transition:background .3s}::-webkit-scrollbar-thumb{background:var(--bdb);border-radius:3px}
+a{color:var(--ac);text-decoration:none;transition:opacity .15s}a:hover{opacity:.8}
 .app{display:flex;min-height:100vh}
 
 /* SIDEBAR */
-.sb{width:var(--sw);background:var(--bg1);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:background .3s var(--ease),border .3s var(--ease)}
-.sb-h{padding:20px 16px 16px;border-bottom:1px solid var(--bd)}
-.sb-h h1{font-size:1rem;font-weight:700;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
-.sb-h .dt{width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.sb-h p{font-size:.68rem;color:var(--t3);margin-top:3px;font-family:var(--fm)}
-.sb-n{flex:1;padding:8px;overflow-y:auto}
-.ng{margin-bottom:12px}
-.nl{font-size:.6rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--t4);padding:8px 10px 4px}
-.nb{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--rs);cursor:pointer;transition:all .15s var(--ease);font-size:.8rem;color:var(--t2);width:100%;border:none;background:none;text-align:left;font-family:var(--fb)}
-.nb:hover{background:var(--bgh);color:var(--t1)}.nb.on{background:var(--accd);color:var(--acc);font-weight:600}
-.nb .ic{font-size:.85rem;width:20px;text-align:center;flex-shrink:0}
-.nb .pc{margin-left:auto;font-size:.65rem;font-family:var(--fm);font-weight:500;color:var(--t4)}
-.nb.on .pc{color:var(--acc)}
-.sb-f{padding:12px 16px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:8px}
-.pm{display:flex;justify-content:space-between;font-size:.72rem}.pm .l{color:var(--t3)}.pm .v{color:var(--acc);font-weight:600;font-family:var(--fm)}
-.bt{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.bf{height:100%;border-radius:2px;transition:width .6s var(--ease);background:var(--acc)}
-.tt{display:flex;align-items:center;justify-content:space-between;padding:6px 0;cursor:pointer}
-.tt span{font-size:.72rem;color:var(--t3)}
-.ttr{width:36px;height:20px;border-radius:10px;background:var(--bg3);position:relative;transition:background .2s var(--ease);cursor:pointer}
-.ttk{width:16px;height:16px;border-radius:50%;background:var(--t1);position:absolute;top:2px;left:2px;transition:transform .25s var(--ease)}
-[data-theme="dark"] .ttk{transform:translateX(16px)}
-.rl{font-size:.68rem;color:var(--ros);cursor:pointer;text-align:center;padding:4px;border-radius:var(--rs);transition:background .15s;border:none;background:none;font-family:var(--fb)}
-.rl:hover{background:var(--rosd)}
+.sb{width:var(--sw);background:var(--b1);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:background .3s var(--e),border-color .3s var(--e)}
+.sb-hd{padding:16px 14px;border-bottom:1px solid var(--bd);transition:border-color .3s var(--e)}
+.sb-hd h1{font-size:.88rem;font-weight:700;letter-spacing:-.3px;display:flex;align-items:center;gap:7px}
+.sb-hd .dt{width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.sb-hd small{font-size:.58rem;color:var(--t4);font-family:var(--fm);display:block;margin-top:2px}
+.sb-nv{flex:1;padding:6px;overflow-y:auto}
+.ng{margin-bottom:6px}
+.nl{font-size:.54rem;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--t4);padding:6px 10px 2px}
+.nb{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--rs);cursor:pointer;transition:all .15s var(--e);font-size:.76rem;color:var(--t2);width:100%;border:none;background:none;text-align:left;font-family:var(--fb)}
+.nb:hover{background:var(--bh);color:var(--t1)}.nb.on{background:var(--acd);color:var(--ac);font-weight:600}
+.nb .ni{font-size:.75rem;width:16px;text-align:center;flex-shrink:0}
+.nb .np{margin-left:auto;font-size:.58rem;font-family:var(--fm);font-weight:500;color:var(--t4)}.nb.on .np{color:var(--ac)}
+.sb-ft{padding:10px 14px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:5px;transition:border-color .3s var(--e)}
+.pm{display:flex;justify-content:space-between;font-size:.66rem}.pm .l{color:var(--t3)}.pm .v{color:var(--ac);font-weight:600;font-family:var(--fm)}
+.bt{height:3px;background:var(--b3);border-radius:2px;overflow:hidden;transition:background .3s var(--e)}.bf{height:100%;border-radius:2px;transition:width .5s var(--e);background:var(--ac)}
+.thr{display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer}.thr span{font-size:.66rem;color:var(--t3)}
+.tgtr{width:30px;height:16px;border-radius:8px;background:var(--b3);position:relative;cursor:pointer;transition:background .25s var(--e)}
+.tgkn{width:12px;height:12px;border-radius:50%;background:var(--t1);position:absolute;top:2px;left:2px;transition:transform .25s var(--e),background .3s var(--e)}
+[data-theme="dark"] .tgkn{transform:translateX(14px)}
+.rst{font-size:.62rem;color:var(--ro);cursor:pointer;text-align:center;padding:2px;border-radius:var(--rs);border:none;background:none;font-family:var(--fb);transition:background .15s}.rst:hover{background:var(--rod)}
 
 .mw{margin-left:var(--sw);flex:1;min-width:0}
-.mn{max-width:960px;margin:0 auto;padding:28px 32px 60px}
-.pt{font-size:1.6rem;font-weight:700;letter-spacing:-.5px;margin-bottom:2px}
-.ps{font-size:.78rem;color:var(--t3);margin-bottom:24px}
+.mn{max-width:980px;margin:0 auto;padding:22px 28px 50px}
+.pgtl{font-size:1.35rem;font-weight:700;letter-spacing:-.5px;margin-bottom:2px}
+.pgs{font-size:.72rem;color:var(--t3);margin-bottom:20px}
 
-/* STATS */
-.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
-.sc{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden;transition:all .3s var(--ease)}
-.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:background .3s}
-.sc:nth-child(1)::after{background:var(--acc)}.sc:nth-child(2)::after{background:var(--blu)}.sc:nth-child(3)::after{background:var(--amb)}.sc:nth-child(4)::after{background:var(--vio)}
-.sl{font-size:.62rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t4);margin-bottom:6px}
-.sn{font-size:1.8rem;font-weight:700;letter-spacing:-1px;line-height:1}
-.ss{font-size:.68rem;color:var(--t3);margin-top:4px;font-family:var(--fm)}
-.sc .bt{margin-top:10px}
+/* STAT ROW */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.sc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden;transition:all .3s var(--e)}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc:nth-child(1)::after{background:var(--ac)}.sc:nth-child(2)::after{background:var(--bl)}.sc:nth-child(3)::after{background:var(--am)}.sc:nth-child(4)::after{background:var(--vi)}
+.sc-l{font-size:.56rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--t4);margin-bottom:4px}
+.sc-n{font-size:1.5rem;font-weight:700;letter-spacing:-1px;line-height:1}
+.sc-s{font-size:.62rem;color:var(--t3);margin-top:3px;font-family:var(--fm)}
 
 /* TOOLBAR */
-.tb{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
-.sx{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);padding:8px 12px;transition:border .2s,background .3s}
-.sx:focus-within{border-color:var(--acc)}
-.sx svg{color:var(--t4);flex-shrink:0}
-.sx input{flex:1;border:none;background:none;color:var(--t1);font-family:var(--fb);font-size:.82rem;outline:none}
-.sx input::placeholder{color:var(--t4)}
-.pl{display:flex;gap:6px;flex-wrap:wrap}
-.pi{padding:5px 12px;border-radius:20px;font-size:.7rem;font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--bg1);color:var(--t3);transition:all .15s var(--ease);font-family:var(--fb)}
-.pi:hover{border-color:var(--bdb);color:var(--t2)}.pi.on{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:600}
-
-/* PHASE */
-.ph{margin-bottom:20px}
-.pb{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .2s var(--ease);user-select:none}
-.pb:hover{background:var(--bg2);border-color:var(--bdb)}
-.pi2{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;font-weight:700}
-.pi3{flex:1;min-width:0}.pi3 h3{font-size:.92rem;font-weight:700;letter-spacing:-.2px}.pi3 p{font-size:.7rem;color:var(--t3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ps2{text-align:right;flex-shrink:0}.ps2 .bg{font-size:1.3rem;font-weight:700;font-family:var(--fm);letter-spacing:-1px}.ps2 .sm{font-size:.6rem;color:var(--t4);font-family:var(--fm)}
-.pa{color:var(--t4);font-size:.7rem;transition:transform .25s var(--ease);flex-shrink:0}.pa.op{transform:rotate(180deg)}
-.pc2{display:none;padding:8px 0 0}.pc2.sh{display:block}
-
-/* WEEK */
-.wk{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:all .3s var(--ease)}
-.wb{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;transition:background .15s;user-select:none}
-.wb:hover{background:var(--bgh)}
-.wb .d2{width:5px;height:5px;border-radius:50%;flex-shrink:0}
-.wb .ti{flex:1;font-size:.8rem;font-weight:600}
-.wb .da{font-size:.65rem;color:var(--t4);font-family:var(--fm)}
-.wb .wp{font-size:.72rem;font-weight:700;min-width:36px;text-align:right;font-family:var(--fm)}
-.wb .wa{font-size:.6rem;color:var(--t4);transition:transform .2s var(--ease)}.wb .wa.op{transform:rotate(180deg)}
-.wc{display:none;border-top:1px solid var(--bd)}.wc.sh{display:block}
-
-/* TASK */
-.tk{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 16px;cursor:pointer;transition:background .1s;align-items:start}
-.tk:hover{background:var(--bgh)}.tk+.tk{border-top:1px solid var(--bd)}.tk.dn{opacity:.4}.tk.dn .tt2{text-decoration:line-through;text-decoration-color:var(--t4)}
-.ck{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--bdb);display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease);flex-shrink:0;margin-top:1px}
-.ck.on{background:var(--acc);border-color:var(--acc)}.ck svg{opacity:0;transition:opacity .15s}.ck.on svg{opacity:1}
-.tb2{min-width:0}.tt2{font-size:.78rem;font-weight:500;line-height:1.5}
-.tr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:.68rem;color:var(--t3)}
-.tg{display:inline-block;padding:1px 7px;border-radius:3px;font-size:.58rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
-.tg-math{background:var(--blud);color:var(--blu)}.tg-code{background:var(--accd);color:var(--acc)}.tg-finance{background:var(--ambd);color:var(--amb)}
-.tg-project{background:var(--viod);color:var(--vio)}.tg-interview{background:var(--rosd);color:var(--ros)}.tg-ml{background:var(--emed);color:var(--eme)}
-.tp{color:var(--acc);font-family:var(--fm);font-size:.66rem;font-style:italic}
+.tb{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.srch{flex:1;min-width:160px;display:flex;align-items:center;gap:7px;background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:7px 11px;transition:all .3s var(--e)}
+.srch:focus-within{border-color:var(--ac)}.srch svg{color:var(--t4);flex-shrink:0}
+.srch input{flex:1;border:none;background:none;color:var(--t1);font-family:var(--fb);font-size:.78rem;outline:none}
+.srch input::placeholder{color:var(--t4)}
+.pls{display:flex;gap:4px;flex-wrap:wrap}
+.pl{padding:4px 10px;border-radius:16px;font-size:.64rem;font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--b1);color:var(--t3);transition:all .15s var(--e);font-family:var(--fb)}
+.pl:hover{background:var(--bh);color:var(--t2);border-color:var(--bdb)}
+.pl.on{background:var(--acd);border-color:var(--ac);color:var(--ac);font-weight:600}
 
 /* VIEWS */
 .vw{display:none}.vw.on{display:block}
-.rc{display:grid;grid-template-columns:110px 1fr 60px;gap:12px;padding:11px 16px;background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);align-items:center;margin-bottom:6px;transition:all .3s var(--ease)}
-.rc .tm{font-weight:600;color:var(--acc);font-family:var(--fm);font-size:.78rem}.rc .ac{font-size:.8rem;color:var(--t2)}.rc .du{font-size:.68rem;color:var(--t4);text-align:right;font-family:var(--fm)}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rd{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;transition:all .3s var(--ease)}
-.rd h4{font-size:.88rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.ri{font-size:.76rem;color:var(--t2);padding:5px 0;border-bottom:1px solid var(--bd);line-height:1.6}.ri:last-child{border:none}.ri strong{color:var(--t1);font-weight:600}
-.ig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.ic2{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;transition:all .3s var(--ease)}
-.ic2 h4{font-size:.85rem;font-weight:700;margin-bottom:10px}.ic2 .ii{font-size:.74rem;color:var(--t2);padding:4px 0;line-height:1.6}
 
-@media(max-width:768px){.sb{display:none}.mw{margin-left:0}.mn{padding:16px}.sr{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.ig{grid-template-columns:1fr}.mh{display:flex!important}}
-.mh{display:none;padding:12px 16px;background:var(--bg1);border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-.mh h1{font-size:.95rem;font-weight:700}.mh button{background:none;border:1px solid var(--bd);color:var(--t2);padding:5px 10px;border-radius:var(--rs);font-size:.75rem;cursor:pointer;font-family:var(--fb)}
+/* CARDS */
+.cd{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);transition:all .3s var(--e);overflow:hidden}
+
+/* PHASE */
+.ph{margin-bottom:14px}
+.ph-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;transition:all .2s var(--e);user-select:none}
+.ph-bar:hover{background:var(--b2);border-color:var(--bdb)}
+.ph-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;font-weight:700}
+.ph-if{flex:1;min-width:0}.ph-if h3{font-size:.86rem;font-weight:700;letter-spacing:-.2px}.ph-if p{font-size:.64rem;color:var(--t3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-st{text-align:right;flex-shrink:0}.ph-st .bg{font-size:1.1rem;font-weight:700;font-family:var(--fm)}.ph-st .sm{font-size:.54rem;color:var(--t4);font-family:var(--fm)}
+.ph-ar{color:var(--t4);font-size:.6rem;transition:transform .25s var(--e)}.ph-ar.op{transform:rotate(180deg)}
+.ph-bd{display:none;padding:6px 0 0}.ph-bd.sh{display:block}
+
+/* WEEK */
+.wk{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:6px;overflow:hidden;transition:all .3s var(--e)}
+.wk-bar{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;transition:background .15s;user-select:none}
+.wk-bar:hover{background:var(--bh)}
+.wk-bar .wd{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.wk-bar .wt{flex:1;font-size:.76rem;font-weight:600}
+.wk-bar .wdt{font-size:.6rem;color:var(--t4);font-family:var(--fm)}
+.wk-bar .wpc{font-size:.68rem;font-weight:700;min-width:32px;text-align:right;font-family:var(--fm)}
+.wk-bar .wa{font-size:.5rem;color:var(--t4);transition:transform .2s var(--e)}.wk-bar .wa.op{transform:rotate(180deg)}
+.wk-bd{display:none;border-top:1px solid var(--bd);transition:border-color .3s var(--e)}.wk-bd.sh{display:block}
+
+/* WEEK RESOURCES */
+.wk-res{padding:8px 14px;background:var(--b2);border-top:1px solid var(--bd);font-size:.66rem;color:var(--t3);display:flex;flex-wrap:wrap;gap:6px 14px;transition:all .3s var(--e)}
+.wk-res a{font-weight:500;font-size:.64rem}
+
+/* TASK */
+.tk{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 14px;cursor:pointer;transition:background .1s;align-items:start}
+.tk:hover{background:var(--bh)}.tk+.tk{border-top:1px solid var(--bd)}
+.tk.dn{opacity:.35}.tk.dn .tkt{text-decoration:line-through;text-decoration-color:var(--t4)}
+.ck{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--bdb);display:flex;align-items:center;justify-content:center;transition:all .2s var(--e);flex-shrink:0;margin-top:1px}
+.ck.on{background:var(--ck);border-color:var(--ck)}.ck svg{opacity:0;transition:opacity .15s}.ck.on svg{opacity:1}
+.tkb{min-width:0}
+.tkt{font-size:.74rem;font-weight:500;line-height:1.4}
+.tkd{font-size:.64rem;color:var(--t3);margin-top:2px;line-height:1.45}
+.tkm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:.62rem;color:var(--t4)}
+.tg{display:inline-block;padding:1px 6px;border-radius:3px;font-size:.52rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.tg-math{background:var(--bld);color:var(--bl)}.tg-code{background:var(--acd);color:var(--ac)}
+.tg-finance{background:var(--amd);color:var(--am)}.tg-project{background:var(--vid);color:var(--vi)}
+.tg-interview{background:var(--rod);color:var(--ro)}.tg-ml{background:var(--emd);color:var(--em)}
+.blk{display:inline-block;padding:1px 5px;border-radius:3px;font-size:.5rem;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.blk-theory{background:var(--bld);color:var(--bl)}.blk-build{background:var(--acd);color:var(--ac)}.blk-apply{background:var(--vid);color:var(--vi)}
+
+/* MONTHLY VIEW */
+.mo{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;margin-bottom:12px;transition:all .3s var(--e)}
+.mo h3{font-size:.92rem;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.mo .msub{font-size:.68rem;color:var(--t3);margin-bottom:14px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgl{background:var(--b2);border-radius:var(--rs);padding:10px 12px;transition:background .3s var(--e)}
+.mgl .ml{font-size:.54rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.mgl .mt{font-size:.7rem;color:var(--t2);line-height:1.5}
+.mgl .mc{font-size:.62rem;color:var(--t3);font-style:italic;margin-top:4px;font-family:var(--fm)}
+
+/* DAILY VIEW */
+.dy-sel{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.dy-btn{padding:5px 11px;border-radius:var(--rs);font-size:.7rem;font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--b1);color:var(--t3);transition:all .15s var(--e);font-family:var(--fb)}
+.dy-btn:hover{background:var(--bh);color:var(--t1)}.dy-btn.on{background:var(--acm);border-color:var(--ac);color:var(--ac);font-weight:700}
+.dy-blk{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;margin-bottom:8px;transition:all .3s var(--e)}
+.dy-blk h4{font-size:.78rem;font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.dy-blk .dy-desc{font-size:.7rem;color:var(--t2);line-height:1.5;margin-top:4px}
+.dy-blk .dy-code{font-size:.66rem;color:var(--ac);font-family:var(--fm);margin-top:4px;background:var(--acd);padding:6px 10px;border-radius:var(--rs);line-height:1.6}
+.dy-blk .dy-res{margin-top:6px;font-size:.64rem;display:flex;flex-wrap:wrap;gap:4px 12px}
+
+/* RESOURCES PAGE */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;transition:all .3s var(--e)}
+.rc h4{font-size:.84rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ri{font-size:.72rem;color:var(--t2);padding:5px 0;border-bottom:1px solid var(--bd);line-height:1.5;transition:border-color .3s var(--e)}.ri:last-child{border:none}
+.ri strong{color:var(--t1);font-weight:600}
+
+/* ROUTINE */
+.rtc{display:grid;grid-template-columns:100px 1fr 55px;gap:10px;padding:10px 14px;background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);align-items:center;margin-bottom:5px;transition:all .3s var(--e)}
+.rtc .rtm{font-weight:600;color:var(--ac);font-family:var(--fm);font-size:.74rem}
+.rtc .rta{font-size:.76rem;color:var(--t2)}.rtc .rtd{font-size:.64rem;color:var(--t4);text-align:right;font-family:var(--fm)}
+
+@media(max-width:768px){.sb{display:none}.mw{margin-left:0}.mn{padding:14px}.sr{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.mh2{display:flex!important}}
+.mh2{display:none;padding:10px 14px;background:var(--b1);border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;transition:all .3s var(--e)}
+.mh2 h1{font-size:.88rem;font-weight:700}.mh2 button{background:none;border:1px solid var(--bd);color:var(--t2);padding:4px 8px;border-radius:var(--rs);font-size:.7rem;cursor:pointer;font-family:var(--fb);transition:all .3s var(--e)}
 </style>
 </head>
 <body>
-<div class="mh"><h1>QUANT.DEV</h1><button onclick="tt()">Toggle Theme</button></div>
+<div class="mh2"><h1>QUANT.DEV</h1><button onclick="tt()">Theme</button></div>
 <div class="app">
-<aside class="sb"><div class="sb-h"><h1><span class="dt"></span>QUANT.DEV</h1><p>Mastery Planner v2</p></div><nav class="sb-n" id="SN"></nav><div class="sb-f" id="SF"></div></aside>
+<aside class="sb"><div class="sb-hd"><h1><span class="dt"></span>QUANT.DEV</h1><small>Parallel Mastery · 4.5h/day</small></div><nav class="sb-nv" id="SN"></nav><div class="sb-ft" id="SF"></div></aside>
 <div class="mw"><div class="mn">
-<div class="vw on" id="v-dash"><h2 class="pt">Dashboard</h2><p class="ps">24 weeks · 170+ tasks · 500+ hours · 3 projects — complete quant dev mastery roadmap</p><div class="sr" id="SR"></div><div class="tb"><div class="sx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="SI" placeholder="Search tasks..." oninput="doF()"></div><div class="pl" id="PL"></div></div><div id="PW"></div></div>
-<div class="vw" id="v-routine"><h2 class="pt">Daily Routine</h2><p class="ps">10–11 productive hours per day. Keep the block structure consistent.</p><div id="RW"></div></div>
-<div class="vw" id="v-resources"><h2 class="pt">Core Resources</h2><p class="ps">Books, courses, and tools for quant developer preparation</p><div class="rg" id="RSW"></div></div>
-<div class="vw" id="v-interview"><h2 class="pt">Interview Prep Bank</h2><p class="ps">Probability · Stochastic Calculus · System Design · Coding Challenges</p><div class="ig" id="IW"></div></div>
+<div class="vw on" id="v-dash"><h2 class="pgtl">Dashboard</h2><p class="pgs">6 months · 24 weeks · Parallel learning: Theory → Build → Apply every day</p><div class="sr" id="SR"></div><div class="tb"><div class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="SI" placeholder="Search tasks..." oninput="doF()"></div><div class="pls" id="PL"></div></div><div id="PW"></div></div>
+<div class="vw" id="v-daily"><h2 class="pgtl">Daily Planner</h2><p class="pgs">Pick a week → see each day's aligned Theory + Build + Apply blocks (4.5h total)</p><div class="dy-sel" id="DWS"></div><div class="dy-sel" id="DDS"></div><div id="DW"></div></div>
+<div class="vw" id="v-monthly"><h2 class="pgtl">Monthly Goals</h2><p class="pgs">Month-level milestones, deliverables, and parallel track alignment</p><div id="MW"></div></div>
+<div class="vw" id="v-routine"><h2 class="pgtl">Daily Routine</h2><p class="pgs">4.5 productive hours/day with AI-assisted learning</p><div id="RW"></div></div>
+<div class="vw" id="v-resources"><h2 class="pgtl">Resources</h2><p class="pgs">Curated links — books, video courses, documentation, repos</p><div class="rg" id="RSW"></div></div>
 </div></div></div>
 <script>
-const P=[
-{id:"p1",n:"Mathematical Foundations",ic:"Σ",c:"blu",d:"Linear Algebra → Probability → Stochastic Calculus",ws:[
-{id:"w1",t:"Linear Algebra I",d:"Week 1",ts:[{t:"Vectors: span, basis, linear independence, subspaces",g:"math",h:3,p:"NumPy array ops, dot/cross products"},{t:"Matrix operations: multiplication, transpose, trace",g:"math",h:3,p:"np.matmul, broadcasting, @ operator"},{t:"Systems of linear equations, Gaussian elimination",g:"math",h:3,p:"np.linalg.solve, row reduction"},{t:"Determinants: properties, cofactor expansion",g:"math",h:2,p:"np.linalg.det, manual cofactor"},{t:"Matrix inverse, rank, null space",g:"math",h:3,p:"np.linalg.inv, matrix_rank"},{t:"Eigenvalues & eigenvectors, characteristic polynomial",g:"math",h:3,p:"np.linalg.eig, verify Av=λv"},{t:"Spectral decomposition, diagonalisation, SVD intro",g:"math",h:3,p:"PCA from scratch on stock returns"}]},
-{id:"w2",t:"Linear Algebra II & Optimisation",d:"Week 2",ts:[{t:"Positive definite matrices, Cholesky decomposition",g:"math",h:3,p:"np.linalg.cholesky for corr matrix"},{t:"SVD in depth — dimensionality reduction",g:"math",h:3,p:"SVD on financial data"},{t:"Quadratic forms, matrix calculus basics",g:"math",h:3,p:"Gradient & Hessian computation"},{t:"Gradient descent, Newton's method (unconstrained)",g:"math",h:3,p:"GD for portfolio optimisation"},{t:"Lagrange multipliers, KKT conditions",g:"math",h:3,p:"Mean-variance with constraints (cvxpy)"},{t:"Convex optimisation fundamentals",g:"math",h:3,p:"Efficient frontier with cvxpy"},{t:"Review: covariance → PCA → factor model",g:"code",h:3,p:"End-to-end factor model pipeline"}]},
-{id:"w3",t:"Probability & Statistics I",d:"Week 3",ts:[{t:"Probability axioms, sample spaces, σ-algebras",g:"math",h:3,p:"Simulate probability spaces"},{t:"Conditional probability, Bayes' theorem",g:"math",h:3,p:"Bayesian signal detection"},{t:"Discrete distributions: Bernoulli, Binomial, Poisson",g:"math",h:3,p:"Fit to trade arrival data"},{t:"Continuous: Normal, Exponential, Gamma, Log-Normal",g:"math",h:3,p:"Distribution fitting on FX returns"},{t:"Why log-normal matters for asset prices",g:"math",h:3,p:"Fit log-normal, QQ plots"},{t:"Expectation, variance, covariance, correlation",g:"math",h:2,p:"Rolling correlation dashboard"},{t:"MGFs, characteristic functions",g:"math",h:3,p:"Verify MGF via simulation"}]},
-{id:"w4",t:"Probability & Statistics II",d:"Week 4",ts:[{t:"Joint distributions, marginals, conditionals",g:"math",h:3,p:"2D distributions, conditional sampling"},{t:"LLN, CLT — proofs & intuition",g:"math",h:3,p:"CLT convergence simulator"},{t:"Order statistics, quantiles, EVT intro",g:"math",h:3,p:"EVT on financial tails"},{t:"Copulas: Gaussian, Student-t, Clayton",g:"math",h:4,p:"Gaussian copula for joint returns"},{t:"Hypothesis testing: z, t, chi-squared",g:"math",h:3,p:"A/B test for strategies"},{t:"MLE & Method of Moments",g:"math",h:3,p:"MLE for GARCH parameters"},{t:"Bayesian inference: priors, posteriors, conjugates",g:"math",h:3,p:"Bayesian estimation for returns"}]},
-{id:"w5",t:"Multivariate Calculus & Analysis",d:"Week 5",ts:[{t:"Partial derivatives, gradients, directional derivatives",g:"math",h:3,p:"Numerical gradient, finite diff"},{t:"Chain rule, Taylor series expansions",g:"math",h:3,p:"Taylor for option approximations"},{t:"Multiple integrals, Jacobian, change of variables",g:"math",h:3,p:"Monte Carlo integration"},{t:"Measure theory: σ-algebras, measurable functions",g:"math",h:3,p:"Filtration-based expectations"},{t:"Lebesgue integral, convergence theorems",g:"math",h:3,p:"Numerical integration comparison"},{t:"Fourier transforms & characteristic functions",g:"math",h:3,p:"FFT pricing (Carr-Madan)"}]},
-{id:"w6",t:"Stochastic Calculus",d:"Week 6",ts:[{t:"Random walks, Markov chains, transition matrices",g:"math",h:3,p:"Random walk → GBM convergence"},{t:"Brownian motion: definition, properties, quad. variation",g:"math",h:3,p:"Generate BM paths"},{t:"Itô's Lemma: statement, proof sketch, applications",g:"math",h:4,p:"Derive BS PDE via Itô"},{t:"Geometric Brownian Motion, solving SDEs",g:"math",h:3,p:"GBM → log-normal check"},{t:"Girsanov theorem, risk-neutral pricing",g:"math",h:4,p:"Risk-neutral vs physical"},{t:"Martingales, stopping times, optional stopping",g:"math",h:3,p:"Verify martingale property"},{t:"Feynman-Kac formula: PDEs ↔ expectations",g:"math",h:3,p:"Solve BS via Feynman-Kac"}]}
+// ============ CURRICULUM DATA ============
+// Each week: 7 tasks tagged with day (Mon-Fri) and block (theory/build/apply)
+// Resources per week with real URLs
+const M=[
+// ====== MONTH 1: FOUNDATIONS (Apr) ======
+{id:"m1",name:"Month 1 — Foundations",sub:"Linear Algebra + Python for Finance + Options Basics + Dissertation Setup",color:"bl",
+goals:[
+{l:"Math",c:"var(--bl)",t:"Master vectors through eigendecomposition with financial applications",m:"Complete Strang Ch1-6 + 3Blue1Brown playlist"},
+{l:"Code",c:"var(--ac)",t:"NumPy/Pandas fluency, build reusable finance data pipeline",m:"Financial data pipeline processing 5+ data sources"},
+{l:"Finance",c:"var(--am)",t:"Understand options payoffs, put-call parity, binomial trees",m:"Hull Ch1-13 complete, CRR tree pricer built"},
+{l:"Dissertation",c:"var(--or)",t:"Research question finalised, Zotero library with 15+ papers",m:"2-page proposal outline ready"}
+],
+weeks:[
+{id:"w1",t:"Vectors, Arrays & Financial Data",d:"Apr W1",
+res:[
+{n:"3Blue1Brown: Essence of Linear Algebra",u:"https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"},
+{n:"MIT 18.06 Lecture 1-3 (Strang)",u:"https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"},
+{n:"NumPy Quickstart",u:"https://numpy.org/doc/stable/user/quickstart.html"},
+{n:"Pandas Getting Started",u:"https://pandas.pydata.org/docs/getting_started/index.html"},
+{n:"Yahoo Finance API (yfinance)",u:"https://pypi.org/project/yfinance/"}
+],
+tasks:[
+{t:"Vectors: span, basis, linear independence",ds:"Watch 3B1B Ch1-3. Understand why {e1,e2} spans R². Prove linear independence of given sets. Think of stock returns as vectors in high-dimensional space.",dy:"Mon",bk:"theory",g:"math",h:1.5},
+{t:"Build: NumPy vector operations on real stock data",ds:"Create vectors_finance.py: download 10 stock prices via yfinance → compute return vectors → calculate dot products (correlation proxy) → find linearly dependent pairs.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"import yfinance as yf, numpy as np\n# fetch_returns(tickers, period) → np.array\n# cosine_similarity(v1, v2) → float\n# find_dependent_pairs(returns_matrix, threshold) → list[tuple]"},
+{t:"Apply: Set up dissertation Zotero library",ds:"Create Zotero library with folders: Basel-III-Theory, Empirical-Studies, DiD-Methodology, ML-in-Banking. Add 5 foundational papers: BCBS d424 (2017), Behn et al. (2022 ECB), Fraisse et al. (2020 JFE).",dy:"Mon",bk:"apply",g:"finance",h:1},
+{t:"Matrix operations: multiplication, inverse, rank",ds:"Watch 3B1B Ch4-5 + MIT 18.06 Lec4. Understand matrix mult as composition of linear maps. Compute rank to understand portfolio diversification — rank of return matrix = number of independent risk factors.",dy:"Tue",bk:"theory",g:"math",h:1.5},
+{t:"Build: Matrix analytics for portfolio data",ds:"Create matrix_portfolio.py: build covariance matrix from returns → compute inverse (precision matrix) → calculate rank → identify redundant assets. Use np.linalg throughout.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# cov_matrix(returns: np.array) → np.array\n# precision_matrix(cov: np.array) → np.array\n# portfolio_rank(returns: np.array) → int\n# Remove redundant assets if rank < n_assets"},
+{t:"Eigenvalues, eigenvectors & PCA on returns",ds:"Watch 3B1B Ch14 + MIT 18.06 Lec21. Eigenvalues = principal risk factors. Eigenvectors = directions of max variance. Build PCA: decompose stock returns into principal components — first 3 PCs often explain 60%+ of variance.",dy:"Wed",bk:"theory",g:"math",h:1.5},
+{t:"Build: PCA from scratch on S&P 500 sector returns",ds:"Create pca_finance.py: download sector ETF returns (XLF, XLK, XLE, etc.) → standardise → compute eigenvectors of covariance → project onto top-k PCs → plot explained variance ratio. Compare with sklearn PCA.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# pca_decompose(returns, n_components) → eigenvalues, eigenvectors, projected\n# plot_explained_variance(eigenvalues) → matplotlib figure\n# Compare: np.linalg.eig vs sklearn.decomposition.PCA"},
+{t:"Apply: Pandas data pipeline for dissertation data",ds:"Build data_pipeline.py: download BIS banking statistics CSV → clean with Pandas (handle missing, reshape) → merge with country-level Basel III implementation dates → export to Parquet. This becomes your dissertation data foundation.",dy:"Wed",bk:"apply",g:"code",h:1},
+{t:"Probability spaces & Bayes' theorem",ds:"Watch Harvard Stat110 Lectures 1-3 (Blitzstein). Understand sample spaces, events, conditional probability. Apply Bayes to trading: given a signal fires, what's P(profit|signal)? Prior × likelihood / evidence.",dy:"Thu",bk:"theory",g:"math",h:1.5},
+{t:"Build: Bayesian signal detector",ds:"Create bayes_signal.py: simulate a trading signal with known true positive/false positive rates → apply Bayes' theorem to compute posterior probability of profit → plot how posterior updates with more data (sequential Bayes).",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# bayes_update(prior, likelihood, evidence) → posterior\n# simulate_signals(n_trades, tp_rate, fp_rate) → signals, outcomes\n# sequential_bayes(signals, outcomes) → posterior_series\n# Visualise: prior → posterior convergence plot"},
+{t:"Distributions: Normal, Log-Normal & why they matter",ds:"Watch Stat110 Lec14-16. Normal = returns (short horizon). Log-normal = prices (always positive). Fit both to real AAPL daily returns. Use scipy.stats to test normality (Jarque-Bera, Shapiro-Wilk). Most returns have fat tails.",dy:"Fri",bk:"theory",g:"math",h:1.5},
+{t:"Build: Distribution fitting & QQ plot toolkit",ds:"Create dist_toolkit.py: fetch real returns → fit Normal, Student-t, Log-Normal via MLE (scipy.stats.fit) → QQ plots for each → Jarque-Bera test → report which distribution best fits. Conclusion: Student-t usually wins for daily returns.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# fit_distributions(returns) → {dist_name: {params, aic, ks_stat}}\n# qq_plot(returns, dist) → figure\n# normality_tests(returns) → {jarque_bera, shapiro, ks}\n# best_fit(returns) → dist_name, params"},
+{t:"Weekend review: consolidate week 1 code into package",ds:"Create quant_foundations/ package with vectors, matrices, pca, bayes, distributions modules. Add __init__.py, requirements.txt, basic README. Push to GitHub. This becomes your growing quant toolkit.",dy:"Sat",bk:"apply",g:"project",h:1}
 ]},
-{id:"p2",n:"Programming Mastery",ic:"</>",c:"acc",d:"Python · C++ · DS&A · DevOps",ws:[
-{id:"w7",t:"Python for Quant Finance",d:"Week 7",ts:[{t:"NumPy: broadcasting, vectorisation, ufuncs",g:"code",h:3,p:"Vectorised portfolio analytics"},{t:"Pandas: MultiIndex, groupby, window, merge",g:"code",h:3,p:"OHLCV pipeline with rolling stats"},{t:"SciPy: optimise, integrate, interpolate",g:"code",h:3,p:"Yield curve interpolation"},{t:"Matplotlib & Plotly: publication-quality charts",g:"code",h:2,p:"Interactive Greeks surface"},{t:"Numba JIT, profiling (cProfile, line_profiler)",g:"code",h:3,p:"Accelerate MC with Numba"},{t:"Async & concurrency: asyncio, multiprocessing",g:"code",h:3,p:"Parallel Monte Carlo engine"},{t:"Data I/O: HDF5, Parquet, SQL, APIs, WebSocket",g:"code",h:3,p:"Market data → Parquet pipeline"}]},
-{id:"w8",t:"C++ Essentials for Quant",d:"Week 8",ts:[{t:"Types, pointers, references, memory model",g:"code",h:3,p:"Python vs C++ performance"},{t:"OOP: classes, inheritance, polymorphism, templates",g:"code",h:3,p:"Option class hierarchy"},{t:"STL containers & algorithms",g:"code",h:3,p:"Efficient order book structs"},{t:"Smart pointers, RAII, move semantics",g:"code",h:3,p:"Resource-safe pricer"},{t:"Templates, compile-time computation",g:"code",h:3,p:"Generic pricer templates"},{t:"Performance: cache, branch prediction, SIMD",g:"code",h:3,p:"Benchmark C++ vs Python MC"},{t:"CMake, linking, debugging (gdb/lldb)",g:"code",h:2,p:"Build & test C++ project"}]},
-{id:"w9",t:"Data Structures & Algorithms",d:"Week 9",ts:[{t:"Arrays, linked lists, stacks, queues",g:"code",h:3,p:"Implement from scratch"},{t:"Hash tables, BST, AVL, heaps",g:"code",h:3,p:"Order book with balanced BST"},{t:"Graphs: BFS, DFS, shortest path, topo sort",g:"code",h:3,p:"Financial network modelling"},{t:"Sorting: quicksort, mergesort — analysis",g:"code",h:2,p:"Benchmark on trade data"},{t:"Dynamic programming: memo, tabulation",g:"code",h:3,p:"DP for American option exercise"},{t:"Binary search, two pointers, sliding window",g:"code",h:3,p:"Quant interview patterns"},{t:"Complexity: Big-O, amortised, space trade-offs",g:"code",h:2,p:"Analyse pricing complexity"}]},
-{id:"w10",t:"Software Engineering & DevOps",d:"Week 10",ts:[{t:"Git: branching, rebasing, cherry-pick, bisect",g:"code",h:2,p:"Git workflow for projects"},{t:"Testing: pytest, unit/integration, TDD",g:"code",h:3,p:"Test suite for pricer"},{t:"Docker: containerisation, multi-stage, compose",g:"code",h:3,p:"Dockerise quant apps"},{t:"CI/CD: GitHub Actions pipeline",g:"code",h:2,p:"lint → test → build → deploy"},{t:"Design patterns: Factory, Strategy, Observer",g:"code",h:3,p:"Strategy for pricing models"},{t:"SOLID principles, refactoring, documentation",g:"code",h:2,p:"Refactor codebase"},{t:"Databases: SQL, TimescaleDB, Redis",g:"code",h:3,p:"Tick data storage"}]}
+{id:"w2",t:"Optimisation, Portfolios & Options Intro",d:"Apr W2",
+res:[
+{n:"MIT 18.06 Lectures 14-18 (Eigenvalues)",u:"https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"},
+{n:"cvxpy Documentation",u:"https://www.cvxpy.org/"},
+{n:"Hull: Options Ch1-5 (Fundamentals)",u:"https://www-2.rotman.utoronto.ca/~hull/ofod/index.html"},
+{n:"QuantPy: Options Explained",u:"https://www.youtube.com/@QuantPy"}
+],
+tasks:[
+{t:"Convex optimisation: gradient descent & Lagrange",ds:"Understand unconstrained (GD, Newton) and constrained (Lagrange multipliers, KKT) optimisation. Financial application: Markowitz mean-variance is a quadratic program with linear constraints.",dy:"Mon",bk:"theory",g:"math",h:1.5},
+{t:"Build: Mean-variance optimiser with efficient frontier",ds:"Create portfolio_opt.py: take return matrix → compute mean & covariance → solve min-variance for target returns (cvxpy) → plot efficient frontier → find tangency portfolio (max Sharpe). Add constraints: no short-selling, max weight per asset.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# efficient_frontier(returns, n_points=50) → weights[], risks[], rets[]\n# tangency_portfolio(returns, rf_rate) → weights, sharpe\n# Constraints: weights >= 0, sum(weights) = 1, max_weight <= 0.3\n# Plot: frontier curve + tangency point + capital market line"},
+{t:"Options fundamentals: payoffs, put-call parity",ds:"Read Hull Ch1,8,9. Understand call/put payoffs, intrinsic vs time value. Prove put-call parity: C - P = S - K*exp(-rT). Why PCP is arbitrage-free. Draw payoff diagrams for basic strategies (straddle, strangle, spread).",dy:"Tue",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Options payoff calculator & visualiser",ds:"Create options_payoff.py: class OptionPayoff with methods for call, put, spread, straddle, strangle. Plot P&L at expiry. Verify put-call parity numerically across 100 randomly generated options.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# class OptionLeg(type, strike, premium, qty)\n# class Strategy(legs: list[OptionLeg])\n# payoff(strategy, spot_range) → np.array\n# plot_payoff(strategy) → figure with breakeven annotation\n# verify_pcp(S, K, r, T, C, P) → bool (within tolerance)"},
+{t:"SVD & Cholesky for correlated simulations",ds:"SVD = generalised eigendecomposition for non-square matrices. Cholesky = decompose positive-definite matrix into L*L'. Financial use: generate correlated random returns from independent normals using Cholesky decomposition of correlation matrix.",dy:"Wed",bk:"theory",g:"math",h:1.5},
+{t:"Build: Correlated asset simulator via Cholesky",ds:"Create correlated_sim.py: take historical correlation matrix → Cholesky decomposition → generate N correlated return paths → verify correlation of simulated vs historical. This is the foundation for multi-asset Monte Carlo.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# cholesky_sim(corr_matrix, n_paths, n_steps) → simulated_returns\n# verify_correlation(simulated, historical) → max_abs_error\n# plot_simulated_paths(simulated) → figure\n# Use: np.linalg.cholesky + np.random.standard_normal"},
+{t:"Apply: Start Options Pricing Engine project structure",ds:"Create options-pricing-engine/ repo: src/ with analytical/, montecarlo/, fdm/, heston/ modules. Add pyproject.toml, Dockerfile, .github/workflows/ci.yml stub, tests/ folder. Write README with architecture diagram.",dy:"Wed",bk:"apply",g:"project",h:1},
+{t:"Binomial tree model: CRR convergence to BS",ds:"Read Hull Ch13. Build intuition: stock goes up(u) or down(d) each step. Risk-neutral probability p = (exp(rΔt)-d)/(u-d). Price option by backward induction. As steps → ∞, converges to Black-Scholes.",dy:"Thu",bk:"theory",g:"finance",h:1.5},
+{t:"Build: CRR binomial tree pricer",ds:"Create binomial_tree.py: CRR model with N steps. Price European calls/puts. Verify convergence to BS as N → 200. Extend to American options (early exercise check at each node). Plot convergence: price vs N steps.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# crr_european(S, K, T, r, sigma, N, option_type) → price\n# crr_american(S, K, T, r, sigma, N, option_type) → price\n# convergence_plot(S,K,T,r,sigma, N_range) → figure\n# Early exercise boundary for American put"},
+{t:"CLT, LLN & their role in Monte Carlo",ds:"Watch Stat110 Lec26-27. LLN: sample mean → true mean. CLT: sample mean ~ Normal for large N. This is why Monte Carlo works: average of simulated payoffs converges to expected payoff. Standard error = σ/√N.",dy:"Fri",bk:"theory",g:"math",h:1.5},
+{t:"Build: Monte Carlo pricing foundation",ds:"Create mc_foundation.py: generate N random paths under GBM → compute discounted payoffs → average = price. Track convergence with N. Implement confidence intervals. Plot: price ± 2σ vs analytical BS price.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# mc_european(S,K,T,r,sigma,N_paths,option_type) → price,std_err,ci\n# gbm_paths(S,r,sigma,T,N_paths,N_steps) → np.array\n# convergence_study(params, N_range) → figure\n# Verify: MC price within 2σ of BS analytical price"},
+{t:"Weekend: integrate week's code into quant toolkit",ds:"Add portfolio_opt, options_payoff, binomial_tree, mc_foundation to your quant_foundations package. Write unit tests for each module. Git commit with clear messages.",dy:"Sat",bk:"apply",g:"project",h:1}
 ]},
-{id:"p3",n:"Core Quant Finance",ic:"$",c:"amb",d:"Derivatives · Fixed Income · Risk · Portfolio · Microstructure",ws:[
-{id:"w11",t:"Derivatives Pricing I",d:"Week 11",ts:[{t:"Forwards & futures: pricing, cost-of-carry",g:"finance",h:3,p:"Forward pricing with dividends"},{t:"Options: payoffs, put-call parity, bounds",g:"finance",h:3,p:"Payoff diagrams, PCP verifier"},{t:"Binomial tree: CRR, convergence to BS",g:"finance",h:4,p:"CRR binomial tree pricer"},{t:"Black-Scholes: full derivation",g:"finance",h:4,p:"BS pricer + derivation notebook"},{t:"Greeks: Δ Γ V Θ ρ — analytics & intuition",g:"finance",h:3,p:"Greeks calculator + surfaces"},{t:"Implied vol: Newton-Raphson, vol surface",g:"finance",h:3,p:"IV solver, smile/skew plots"},{t:"Delta hedging: P&L attribution, hedging error",g:"finance",h:3,p:"Dynamic delta hedge sim"}]},
-{id:"w12",t:"Derivatives Pricing II",d:"Week 12",ts:[{t:"Exotics: barriers, Asians, lookbacks, digitals",g:"finance",h:3,p:"MC pricer for exotics"},{t:"Monte Carlo: path generation & pricing",g:"finance",h:4,p:"Full MC engine"},{t:"Variance reduction: antithetic, control variate",g:"finance",h:3,p:"Convergence comparison"},{t:"FDM: explicit, implicit, Crank-Nicolson",g:"finance",h:4,p:"FDM American pricer"},{t:"American options: Longstaff-Schwartz",g:"finance",h:4,p:"LSM algorithm"},{t:"Heston: stochastic vol + char function",g:"finance",h:4,p:"Heston sim + semi-analytical"},{t:"Vol surface calibration: SVI / SSVI",g:"finance",h:3,p:"Calibrate to market surface"}]},
-{id:"w13",t:"Fixed Income & Rates",d:"Week 13",ts:[{t:"Bond pricing: YTM, duration, convexity, DV01",g:"finance",h:3,p:"Bond analytics engine"},{t:"Term structure: bootstrapping, zero curve",g:"finance",h:3,p:"Yield curve bootstrapper"},{t:"Short-rate: Vasicek, CIR, Hull-White",g:"finance",h:4,p:"Vasicek bond pricing + calib"},{t:"HJM framework, forward rate models",g:"finance",h:3,p:"HJM simulation"},{t:"IRS pricing, risk, swap curves",g:"finance",h:3,p:"IRS pricer"},{t:"Swaptions, caps/floors: Black, SABR",g:"finance",h:3,p:"Cap/floor + SABR"},{t:"Credit risk: CDS, default probs, CVA",g:"finance",h:3,p:"CDS pricing, hazard rates"}]},
-{id:"w14",t:"Risk Management",d:"Week 14",ts:[{t:"VaR: Historical, Parametric, Monte Carlo",g:"finance",h:4,p:"Multi-method VaR engine"},{t:"ES (CVaR), coherent risk measures",g:"finance",h:3,p:"ES + backtest"},{t:"Stress testing & scenario analysis",g:"finance",h:3,p:"2008/2020 stress engine"},{t:"Market risk: sensitivities, factor models",g:"finance",h:3,p:"Factor risk decomposition"},{t:"CCR: PFE, EPE, CVA, DVA",g:"finance",h:3,p:"CVA via MC"},{t:"Basel III/IV: capital, FRTB, output floors",g:"finance",h:3,p:"Standardised calcs"},{t:"Backtesting: Kupiec, Christoffersen",g:"finance",h:3,p:"Automated backtest suite"}]},
-{id:"w15",t:"Portfolio Theory",d:"Week 15",ts:[{t:"Mean-variance: efficient frontier, tangency",g:"finance",h:3,p:"Efficient frontier + Sharpe"},{t:"CAPM, APT, Fama-French factors",g:"finance",h:3,p:"FF3 regression"},{t:"Black-Litterman model",g:"finance",h:4,p:"BL with investor views"},{t:"Risk parity, max div, min variance",g:"finance",h:3,p:"Compare methods"},{t:"Rebalancing: costs, TE, turnover",g:"finance",h:3,p:"Rebalancing simulator"},{t:"Attribution: Brinson, factor-based",g:"finance",h:3,p:"Brinson attribution"},{t:"Kelly criterion, position sizing",g:"finance",h:3,p:"Kelly-optimal sizing"}]},
-{id:"w16",t:"Microstructure & Time Series",d:"Week 16",ts:[{t:"Order book: limit orders, spread dynamics",g:"finance",h:3,p:"Order book simulator"},{t:"Market impact: Almgren-Chriss, Kyle's λ",g:"finance",h:3,p:"Optimal execution model"},{t:"Execution algos: TWAP, VWAP, IS",g:"finance",h:3,p:"VWAP & TWAP algos"},{t:"Time series: stationarity, ACF/PACF, ADF",g:"finance",h:3,p:"ADF tests on returns"},{t:"ARIMA, GARCH, EGARCH",g:"finance",h:4,p:"GARCH(1,1) vol forecast"},{t:"Cointegration: Engle-Granger, Johansen",g:"finance",h:3,p:"Cointegration pairs"},{t:"Kalman filter: state-space, dynamic betas",g:"finance",h:4,p:"Kalman adaptive trading"}]}
+{id:"w3",t:"Black-Scholes, Greeks & Implied Volatility",d:"Apr W3",
+res:[
+{n:"Hull Ch13-15 (BS Model & Greeks)",u:"https://www-2.rotman.utoronto.ca/~hull/ofod/index.html"},
+{n:"MIT 18.S096 Lecture 19-20 (BS)",u:"https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"},
+{n:"QuantLib Python: BS Example",u:"https://quantlib-python-docs.readthedocs.io/en/latest/pricing_engines.html"},
+{n:"Akuna Capital: Greeks Explained",u:"https://www.youtube.com/watch?v=XbCgfhSbW2s"}
+],
+tasks:[
+{t:"Black-Scholes derivation via risk-neutral pricing",ds:"Understand the 3 routes to BS: (1) Itô + hedging → PDE, (2) Risk-neutral expectation E[e^{-rT}max(S_T-K,0)], (3) Limit of binomial. For now focus on route 2: under risk-neutral measure, S_T is log-normal → derive closed form.",dy:"Mon",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Black-Scholes analytical pricer with all Greeks",ds:"Create bs_pricer.py: full BS implementation returning price + all Greeks. Greeks: Delta=∂C/∂S, Gamma=∂²C/∂S², Vega=∂C/∂σ, Theta=∂C/∂t, Rho=∂C/∂r. Use scipy.stats.norm for N(d1), N(d2).",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# bs_price(S,K,T,r,sigma,option_type) → price\n# bs_greeks(S,K,T,r,sigma,option_type) → {delta,gamma,vega,theta,rho}\n# Validate: put-call parity holds, Greeks sum correctly\n# bs_price_and_greeks(S,K,T,r,sigma) → dict with call/put prices + all greeks"},
+{t:"Greeks intuition: how each Greek affects P&L",ds:"Delta = directional risk. Gamma = convexity (delta changes). Vega = vol exposure. Theta = time decay. Study: long call is long delta, long gamma, long vega, short theta. Understand gamma-theta trade-off.",dy:"Tue",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Interactive Greeks surface visualiser",ds:"Create greeks_viz.py: 3D surface plots (spot × vol × greek_value) for each Greek. Heatmap of Delta across strikes and maturities. Show how Gamma peaks ATM and how Vega is proportional to √T.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# greeks_surface(greek_name, S_range, sigma_range, K, T, r) → 3D figure\n# greeks_heatmap(greek_name, K_range, T_range, S, sigma, r) → heatmap\n# Use plotly for interactive 3D or matplotlib for static"},
+{t:"Implied volatility: definition & numerical methods",ds:"IV = the σ that makes BS_price(σ) = market_price. No closed form → use Newton-Raphson: σ_{n+1} = σ_n - (BS(σ_n)-mkt_price)/Vega(σ_n). Converges in 3-5 iterations. Understand vol smile and skew.",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Implied vol solver & vol surface plotter",ds:"Create iv_solver.py: Newton-Raphson IV solver using Vega as derivative. Bisection as fallback. Test on real options chain (use yfinance options). Plot vol surface: IV vs (strike, maturity). Observe smile/skew.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# implied_vol_newton(market_price,S,K,T,r,option_type,tol=1e-8) → sigma\n# implied_vol_bisection(market_price,S,K,T,r,option_type) → sigma\n# vol_surface(options_chain_df) → (strikes, maturities, IVs)\n# plot_vol_surface(strikes, maturities, IVs) → 3D figure"},
+{t:"Apply: Add BS module to Options Pricing Engine",ds:"Integrate bs_pricer.py and iv_solver.py into your options-pricing-engine project. Write comprehensive tests (pytest): verify vs known values, check Greeks symmetries, IV round-trip test.",dy:"Wed",bk:"apply",g:"project",h:1},
+{t:"Delta hedging theory & P&L attribution",ds:"Delta-neutral portfolio: buy option + hedge with -Δ shares. Daily P&L ≈ 0.5*Gamma*(ΔS)² - Theta*Δt. Hedging error comes from discrete rebalancing and vol being stochastic. This is the Gamma-Theta P&L.",dy:"Thu",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Dynamic delta hedging simulator",ds:"Create delta_hedge_sim.py: simulate GBM price path → sell call → delta hedge daily → track cumulative P&L. Compare: hedge every day vs every hour. Show that hedging P&L converges to BS price as rebalancing frequency → ∞.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# delta_hedge(S0,K,T,r,sigma,rebal_freq,N_sims) → pnl_distribution\n# Plot: P&L histogram, avg P&L vs option premium\n# Compare: daily vs hourly rebalancing → hedging error"},
+{t:"Copulas & joint distribution modelling",ds:"Gaussian copula: model dependence structure separately from marginals. C(u,v) = Φ₂(Φ⁻¹(u),Φ⁻¹(v),ρ). Used in CDO pricing (infamously). Understand: correlation ≠ dependence. Tail dependence matters for risk.",dy:"Fri",bk:"theory",g:"math",h:1.5},
+{t:"Build: Copula simulator for multi-asset risk",ds:"Create copula_sim.py: fit Gaussian & Student-t copulas to real equity returns. Simulate joint scenarios. Compare tail dependence: Gaussian copula underestimates joint crashes. Plot: simulated vs historical bivariate returns.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# gaussian_copula_sim(corr_matrix, marginals, N) → simulated_returns\n# student_t_copula_sim(corr, df, marginals, N) → simulated_returns\n# tail_dependence_coefficient(returns, threshold) → lambda\n# Compare: Gaussian vs Student-t in tail region"}
 ]},
-{id:"p4",n:"Machine Learning",ic:"θ",c:"eme",d:"Classical ML · Deep Learning · NLP · RL",ws:[
-{id:"w17",t:"Classical ML for Finance",d:"Week 17",ts:[{t:"Linear/logistic regression, LASSO/Ridge",g:"ml",h:3,p:"LASSO for return prediction"},{t:"Trees: RF, XGBoost, gradient boosting",g:"ml",h:3,p:"XGBoost for alpha signals"},{t:"SVM, KNN, ensemble methods",g:"ml",h:3,p:"SVM regime classification"},{t:"Feature engineering for finance",g:"ml",h:3,p:"Technical + fundamental pipeline"},{t:"Walk-forward CV, purged k-fold",g:"ml",h:3,p:"Purged CV for time series"},{t:"PCA, K-means, DBSCAN (unsupervised)",g:"ml",h:3,p:"Regime clustering on yields"},{t:"Hyperparameter tuning, Bayesian opt",g:"ml",h:3,p:"Optuna search"}]},
-{id:"w18",t:"Deep Learning & NLP",d:"Week 18",ts:[{t:"Neural nets: feedforward, backprop",g:"ml",h:3,p:"PyTorch NN for pricing"},{t:"RNN, LSTM, GRU — sequences",g:"ml",h:4,p:"LSTM volatility forecaster"},{t:"Transformers & attention for finance",g:"ml",h:4,p:"Transformer return prediction"},{t:"NLP: sentiment, FinBERT, embeddings",g:"ml",h:3,p:"FinBERT on earnings calls"},{t:"Autoencoders, GANs: synthetic data",g:"ml",h:3,p:"VAE for synthetic markets"},{t:"GNNs for financial networks",g:"ml",h:3,p:"GNN contagion risk"},{t:"Deployment: ONNX, FastAPI, monitoring",g:"ml",h:2,p:"FastAPI + Docker deploy"}]},
-{id:"w19",t:"Reinforcement Learning",d:"Week 19",ts:[{t:"MDPs, Bellman, value/policy iteration",g:"ml",h:3,p:"Grid-world optimal execution"},{t:"Q-learning, SARSA, DQN",g:"ml",h:4,p:"DQN portfolio allocation"},{t:"Policy gradient: REINFORCE, PPO, A2C",g:"ml",h:4,p:"PPO options hedging"},{t:"Multi-agent RL, market simulation",g:"ml",h:3,p:"Multi-agent market maker"},{t:"Gaussian Processes for vol surfaces",g:"ml",h:3,p:"GP regression on vol"},{t:"PINNs for BS PDE",g:"ml",h:3,p:"Physics-informed nets"},{t:"Neural SDEs: DL + stochastic calc",g:"ml",h:3,p:"Neural SDE modelling"}]}
+{id:"w4",t:"Monte Carlo Methods & Variance Reduction",d:"Apr W4",
+res:[
+{n:"Glasserman: Monte Carlo Methods Ch1-4",u:"https://link.springer.com/book/10.1007/978-0-387-21617-1"},
+{n:"QuantPy: Monte Carlo Options",u:"https://www.youtube.com/watch?v=VHqR2frkTUo"},
+{n:"MIT 18.S096 Lecture 22 (MC)",u:"https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"},
+{n:"Paul Wilmott on MC Methods",u:"https://www.youtube.com/watch?v=_cVs0ZbGdFI"}
+],
+tasks:[
+{t:"GBM simulation: Euler-Maruyama discretisation",ds:"Discretise dS = μSdt + σSdW: S_{t+dt} = S_t * exp((r-σ²/2)dt + σ√dt*Z). Exact simulation vs Euler scheme. Understand: log(S_T) is Normal, so S_T is log-normal. This is the foundation of all MC pricing.",dy:"Mon",bk:"theory",g:"math",h:1.5},
+{t:"Build: Full GBM path simulator",ds:"Create gbm_sim.py: exact GBM simulation (not Euler). Generate 100K paths efficiently with vectorised NumPy. Verify: mean of S_T matches S_0*exp(rT), distribution is log-normal (QQ plot).",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# gbm_exact(S0,r,sigma,T,N_paths,N_steps) → paths[N_paths,N_steps]\n# gbm_euler(S0,r,sigma,T,N_paths,N_steps) → paths\n# verify_distribution(terminal_values,S0,r,sigma,T) → test_results\n# Vectorised: NO loops over paths"},
+{t:"Antithetic variates & control variates",ds:"Antithetic: for each Z, also use -Z → reduces variance by exploiting negative correlation. Control variate: use known E[Y] to adjust: X_cv = X - c*(Y - E[Y]). For options: use forward price as control (known expectation).",dy:"Tue",bk:"theory",g:"math",h:1.5},
+{t:"Build: Variance reduction MC pricer",ds:"Create mc_variance_reduction.py: implement antithetic + control variate. Compare convergence: plain MC vs antithetic vs control vs both. Measure variance reduction ratio. Target: 5-10x variance reduction.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# mc_antithetic(S,K,T,r,sigma,N) → price, std_err\n# mc_control_variate(S,K,T,r,sigma,N) → price, std_err\n# mc_combined(S,K,T,r,sigma,N) → price, std_err\n# convergence_comparison(methods, N_range) → comparison_plot"},
+{t:"MC for exotic options: Asian, Barrier, Lookback",ds:"Asian: payoff depends on average price. Barrier: option dies/activates at barrier level. Lookback: payoff depends on max/min price. All path-dependent → no closed form → MC is the natural approach.",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Exotic options MC pricer",ds:"Create exotic_pricer.py: MC for Asian (arithmetic avg), Down-and-Out Barrier, Floating Lookback. Each needs full path simulation (not just terminal value). Add variance reduction to each.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# mc_asian(S,K,T,r,sigma,N_paths,N_steps,avg_type) → price\n# mc_barrier(S,K,T,r,sigma,barrier,N_paths,N_steps,type) → price\n# mc_lookback(S,K,T,r,sigma,N_paths,N_steps,type) → price\n# Each with antithetic + confidence intervals"},
+{t:"Apply: Add MC module to Options Pricing Engine",ds:"Integrate all MC code into the project. Create unified interface: MCPricer(config).price(option_spec) that handles Europeans, Asians, Barriers. Add comparison tests: MC vs BS for Europeans (within CI).",dy:"Wed",bk:"apply",g:"project",h:1},
+{t:"Hypothesis testing & MLE for finance",ds:"MLE: find parameters θ that maximise L(θ|data). For Normal: μ̂=x̄, σ̂²=s². For GARCH: numerical MLE. Hypothesis testing: is this strategy's Sharpe significantly > 0? Use t-test on returns.",dy:"Thu",bk:"theory",g:"math",h:1.5},
+{t:"Build: GARCH(1,1) MLE estimator from scratch",ds:"Create garch_mle.py: implement GARCH(1,1) σ²_t = ω + α*ε²_{t-1} + β*σ²_{t-1}. Write log-likelihood function. Maximise with scipy.optimize.minimize. Compare with arch library. Forecast conditional volatility.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# garch_loglik(params, returns) → -log_likelihood\n# fit_garch(returns) → {omega, alpha, beta, log_lik}\n# forecast_vol(params, returns, n_ahead) → vol_forecast\n# Compare: your MLE vs arch.arch_model results"},
+{t:"Literature review: 5 more Basel III papers",ds:"Read and annotate: Kashyap & Stein (2004 AER), Gambacorta & Shin (2018), Jimenez et al. (2017 AER), Baker & Wurgler (2015), Admati & Hellwig. Map each paper's identification strategy and data sources.",dy:"Fri",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Dissertation data cleaning pipeline",ds:"Extend data_pipeline.py: merge BIS data with BankFocus extracts. Compute key variables: capital ratios (CET1, Tier1), lending growth, size (log assets). Handle panel structure: bank × year. Export clean dataset.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# clean_bankfocus(raw_df) → clean_df with standardised columns\n# merge_bis_implementation(bank_df, bis_df) → merged with treatment dates\n# compute_variables(df) → df with CET1_ratio, lending_growth, log_assets\n# Panel: bank_id × year, balanced vs unbalanced"},
+{t:"Weekend: Month 1 checkpoint & portfolio push",ds:"Review all code from Month 1. Run full test suite. Update README with progress. Push options-pricing-engine with BS + MC modules to GitHub. Self-assess: can you derive BS? Price any vanilla option 3 ways?",dy:"Sat",bk:"apply",g:"project",h:1}
+]}
 ]},
-{id:"p5",n:"Projects & Interviews",ic:"🚀",c:"vio",d:"3 production projects + structured interview prep",ws:[
-{id:"w20",t:"Project: Options Pricing Engine",d:"Week 20",ts:[{t:"Architecture: modules, classes, API contracts",g:"project",h:3,p:"Design doc + skeleton"},{t:"Module 1: Analytical BS + full Greeks",g:"project",h:4,p:"BS with Δ Γ V Θ ρ"},{t:"Module 2: MC — European, Asian, Barrier",g:"project",h:4,p:"MC + variance reduction"},{t:"Module 3: FDM — Crank-Nicolson Americans",g:"project",h:4,p:"FDM + early exercise"},{t:"Module 4: Heston stoch vol + calibration",g:"project",h:5,p:"Calibrate to market"},{t:"Greeks dashboard: interactive surfaces",g:"project",h:3,p:"Plotly/Dash viz"},{t:"Tests, Docker, CI/CD, README, notebooks",g:"project",h:4,p:"Production GitHub repo"}]},
-{id:"w21",t:"Project: StatArb Signal Generator",d:"Week 21",ts:[{t:"Universe screening: corr + cointegration",g:"project",h:3,p:"Screen 500 pairs"},{t:"Spread: OLS, TLS, dynamic hedge ratios",g:"project",h:3,p:"Static vs Kalman"},{t:"Signal: z-score, half-life, OU process",g:"project",h:4,p:"OU entry/exit signals"},{t:"Kalman filter for dynamic hedge ratios",g:"project",h:4,p:"Full Kalman filter"},{t:"Backtest: event-driven, txn costs, slippage",g:"project",h:4,p:"Realistic P&L engine"},{t:"Analytics: signal decay, regimes, drawdowns",g:"project",h:3,p:"OOS validation"},{t:"Tests, Docker, CI/CD, README, notebooks",g:"project",h:3,p:"Production GitHub repo"}]},
-{id:"w22",t:"Project: Risk Analytics Engine",d:"Week 22",ts:[{t:"VaR: 3 methods + confidence intervals",g:"project",h:4,p:"Multi-method VaR"},{t:"ES + risk decomposition by asset/factor",g:"project",h:3,p:"ES attribution"},{t:"Stress testing: historical + hypothetical",g:"project",h:3,p:"2008/2020 + custom"},{t:"Factor risk model: PCA + Fama-French",g:"project",h:4,p:"Factor decomposition"},{t:"Backtesting: Kupiec, Christoffersen",g:"project",h:3,p:"Automated reports"},{t:"Real-time dashboard (Dash/Streamlit)",g:"project",h:4,p:"Interactive risk monitor"},{t:"Tests, Docker, docs, GitHub polish",g:"project",h:3,p:"Production repo"}]},
-{id:"w23",t:"Interview: Math & Brainteasers",d:"Week 23",ts:[{t:"50 classic probability puzzles",g:"interview",h:4,p:"MC verification"},{t:"Stochastic calc: Itô, martingales, BS",g:"interview",h:4,p:"Whiteboard practice"},{t:"LinAlg: eigenvalues, PCA, decompositions",g:"interview",h:3,p:"Quick drills"},{t:"Stats: testing, estimation, regression",g:"interview",h:3,p:"Rapid-fire problems"},{t:"Mental math & Fermi estimation",g:"interview",h:2,p:"Timed exercises"},{t:"Options & Greeks rapid-fire scenarios",g:"interview",h:3,p:"Greeks quiz"},{t:"Risk scenarios: VaR, hedging cases",g:"interview",h:3,p:"Case walkthroughs"}]},
-{id:"w24",t:"Interview: Coding & Behavioural",d:"Week 24",ts:[{t:"LeetCode medium: arrays, strings, maps",g:"interview",h:3,p:"20 quant problems"},{t:"LeetCode hard: DP, trees, graphs",g:"interview",h:3,p:"15 targeted problems"},{t:"System design: pricing, risk, OMS",g:"interview",h:4,p:"3 design docs"},{t:"Timed Python: BS, MC, VaR under pressure",g:"interview",h:3,p:"Implementation drill"},{t:"C++ interview patterns",g:"interview",h:3,p:"Memory, pointers, perf"},{t:"Behavioural: STAR, project walkthroughs",g:"interview",h:2,p:"10 STAR stories"},{t:"Full mock interviews (3 sessions)",g:"interview",h:4,p:"End-to-end sim"}]}
+// ====== MONTH 2: STOCHASTIC CALCULUS & FDM (May) ======
+{id:"m2",name:"Month 2 — Stochastic Processes & Numerical Methods",sub:"Brownian Motion + Itô's Lemma + FDM + Heston Model + StatArb Start",color:"em",
+goals:[
+{l:"Math",c:"var(--bl)",t:"Master Brownian motion, Itô calculus, and Feynman-Kac connection",m:"Derive BS via Itô from scratch on whiteboard"},
+{l:"Code",c:"var(--ac)",t:"Build FDM solver for American options + Heston MC simulator",m:"FDM and Heston modules added to pricing engine"},
+{l:"Finance",c:"var(--am)",t:"Understand stochastic volatility, risk-neutral pricing deeply",m:"Heston calibration to real market vol surface"},
+{l:"Project",c:"var(--vi)",t:"Start StatArb Signal Generator — cointegration testing",m:"Pair selection module with Engle-Granger + Johansen tests"}
+],
+weeks:[
+{id:"w5",t:"Brownian Motion & Stochastic Integrals",d:"May W1",
+res:[
+{n:"Shreve: Stoch Calc for Finance II, Ch1-3",u:"https://link.springer.com/book/10.1007/978-1-4757-4296-1"},
+{n:"MIT 18.S096 Lectures 17-18",u:"https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"},
+{n:"Quantitative Finance (Wilmott) Ch5-8",u:"https://www.wiley.com/en-us/Paul+Wilmott+on+Quantitative+Finance-p-9780470018705"}
+],
+tasks:[
+{t:"Brownian motion: definition, properties, quad variation",ds:"BM is continuous, starts at 0, has independent Normal increments. Key property: quadratic variation [W]_T = T (not 0 like smooth functions). This is why Itô calculus differs from ordinary calculus. Watch MIT 18.S096 Lec17.",dy:"Mon",bk:"theory",g:"math",h:1.5},
+{t:"Build: Brownian motion simulator & property verifier",ds:"Create brownian.py: simulate BM paths → verify properties: E[W_t]=0, Var[W_t]=t, increments independent, quadratic variation = t. Plot paths and verify each property statistically.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# brownian_paths(T, N_steps, N_paths) → paths array\n# verify_properties(paths, T) → {mean_ok, var_ok, qv_ok, indep_ok}\n# quadratic_variation(path, dt) → qv (should ≈ T)\n# Plot: 10 sample paths + mean ± 2σ envelope"},
+{t:"Itô's Lemma: statement and key applications",ds:"For f(W_t,t): df = f_t dt + f_x dW + ½f_xx dt. Extra ½f_xx term because (dW)²=dt. Application: if S follows GBM, then d(lnS) = (μ-σ²/2)dt + σdW. This gives the log-normal distribution of stock prices.",dy:"Tue",bk:"theory",g:"math",h:1.5},
+{t:"Build: Numerical Itô lemma verifier",ds:"Create ito_verify.py: simulate S under GBM → apply Itô to f(S)=ln(S) → compare simulated d(lnS) with theoretical (μ-σ²/2)dt + σdW. Also test f(S)=S² to see Itô correction term in action.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# ito_simulated(S_paths, f, dt) → df_simulated\n# ito_theoretical(S_paths, f, f_x, f_xx, mu, sigma, dt) → df_theory\n# compare(simulated, theoretical) → max_error, plot\n# Test with f=ln, f=x², f=exp(x)"},
+{t:"GBM solution & risk-neutral pricing framework",ds:"Solve dS=rSdt+σSdW → S_T = S_0*exp((r-σ²/2)T + σW_T). Under risk-neutral measure Q: drift = r (not μ). Option price = E^Q[e^{-rT}*payoff(S_T)]. This connects probability to pricing.",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Risk-neutral pricer & measure comparison",ds:"Create risk_neutral.py: simulate paths under both real (μ) and risk-neutral (r) measures → price call under both → show that risk-neutral price = BS price. Visualise: path distributions under P vs Q.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# simulate_P(S0,mu,sigma,T,N) → paths under physical measure\n# simulate_Q(S0,r,sigma,T,N) → paths under risk-neutral\n# price_under_Q(paths,K,r,T) → price (should match BS)\n# plot_P_vs_Q(paths_P, paths_Q) → comparison figure"},
+{t:"Girsanov theorem & change of measure",ds:"Girsanov: change drift of BM by changing probability measure. dW^Q = dW^P + λdt where λ=(μ-r)/σ (market price of risk). This transforms real-world SDE to risk-neutral SDE. Foundation of all derivative pricing.",dy:"Thu",bk:"theory",g:"math",h:1.5},
+{t:"Build: Girsanov demonstration & Radon-Nikodym",ds:"Create girsanov_demo.py: simulate paths under P → compute Radon-Nikodym derivative dQ/dP → reweight payoffs → show reweighted price matches Q-simulation price. This proves Girsanov numerically.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# radon_nikodym(paths_P, mu, r, sigma, T) → weights\n# price_via_RN(payoffs_P, weights, r, T) → price\n# price_via_Q(paths_Q, K, r, T) → price\n# Verify: both methods give same price (within MC error)"},
+{t:"Martingales & the BS PDE connection",ds:"Discounted stock price is martingale under Q. Feynman-Kac: PDE solution = conditional expectation. BS PDE: ½σ²S²f_SS + rSf_S - rf + f_t = 0. The PDE and expectation approaches are equivalent (Feynman-Kac).",dy:"Fri",bk:"theory",g:"math",h:1.5},
+{t:"Build: Feynman-Kac numerical verifier",ds:"Create feynman_kac.py: solve BS PDE numerically (simple explicit FDM) → compare with MC expectation → show both give same answer. This confirms the PDE-expectation duality that underlies all quant finance.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# bs_pde_explicit(S_range,T,K,r,sigma,N_S,N_t) → price_grid\n# mc_expectation(S0,K,T,r,sigma,N_paths) → price\n# Compare at S0: PDE vs MC vs analytical BS\n# Plot: PDE solution surface (S,t) → price"}
+]},
+{id:"w6",t:"Finite Difference Methods & American Options",d:"May W2",
+res:[
+{n:"Wilmott Ch78-80 (FDM for Finance)",u:"https://www.wiley.com/en-us/Paul+Wilmott+on+Quantitative+Finance-p-9780470018705"},
+{n:"QuantLib: American Options",u:"https://quantlib-python-docs.readthedocs.io/"},
+{n:"Numerical Recipes Ch19 (PDE)",u:"https://numerical.recipes/"}
+],
+tasks:[
+{t:"Explicit FDM: discretise BS PDE on grid",ds:"Transform BS PDE to heat equation. Discretise: forward in time, central in space. Stability: Δt ≤ Δx²/(σ²). Simple but conditionally stable. Good for understanding, not production.",dy:"Mon",bk:"theory",g:"math",h:1.5},
+{t:"Build: Explicit FDM solver for European options",ds:"Create fdm_explicit.py: set up (S,t) grid → apply explicit scheme → boundary conditions: C(0,t)=0, C(S_max,t)=S_max-K*e^{-r(T-t)}, C(S,T)=max(S-K,0). Verify against BS analytical.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# fdm_explicit(S_max,K,T,r,sigma,N_S,N_t,option_type) → prices\n# Set boundary conditions correctly\n# Check stability: dt <= dx²/(sigma²*S_max²)\n# Verify: max error vs BS < 0.01 for fine grid"},
+{t:"Implicit & Crank-Nicolson: unconditional stability",ds:"Implicit: backward in time → solve tridiagonal system each step. Always stable. Crank-Nicolson: average of explicit + implicit → O(Δt², Δx²) accuracy. Industry standard for option pricing via PDE.",dy:"Tue",bk:"theory",g:"math",h:1.5},
+{t:"Build: Crank-Nicolson pricer",ds:"Create fdm_crank_nicolson.py: implement CN scheme → tridiagonal solver (Thomas algorithm) → price European options. Compare accuracy: explicit vs implicit vs CN at same grid size.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# thomas_solve(a, b, c, d) → x (tridiagonal solver)\n# fdm_crank_nicolson(S_max,K,T,r,sigma,N_S,N_t,type) → prices\n# accuracy_comparison(methods, N_range) → error_plot\n# CN should be most accurate for same grid size"},
+{t:"American options: early exercise & free boundary",ds:"American put: can exercise early when time value < intrinsic value. At each time step: max(continuation_value, intrinsic_value). Free boundary = critical stock price below which you exercise. FDM handles this naturally.",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: American option FDM pricer",ds:"Create fdm_american.py: CN scheme + early exercise condition at each node. Find early exercise boundary. Compare American put premium over European put. Plot: option price surface with exercise boundary.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# fdm_american(S_max,K,T,r,sigma,N_S,N_t,type) → prices, exercise_boundary\n# early_exercise_premium(american_price, european_price) → premium\n# plot_exercise_boundary(boundary, T_range) → figure\n# Verify: American call = European call (no dividend)"},
+{t:"Apply: Add FDM module to Options Pricing Engine",ds:"Integrate FDM solvers. Create unified interface: FDMPricer(scheme='CN').price(option_spec). Tests comparing FDM vs BS vs MC. Update project README with FDM documentation.",dy:"Wed",bk:"apply",g:"project",h:1},
+{t:"Heston stochastic volatility model",ds:"dS = rSdt + √v*S*dW₁, dv = κ(θ-v)dt + ξ√v*dW₂, corr(dW₁,dW₂)=ρ. 5 parameters: κ(mean reversion speed), θ(long-run vol), ξ(vol of vol), ρ(correlation), v₀(initial vol). Captures smile/skew.",dy:"Thu",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Heston MC simulator",ds:"Create heston_mc.py: simulate (S,v) jointly using Euler or QE scheme. Price European options. Observe: Heston produces vol smile naturally (unlike BS). Compare Heston prices with different ρ values.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# heston_paths(S0,v0,r,kappa,theta,xi,rho,T,N_paths,N_steps) → S,v\n# heston_price(S0,K,T,r,v0,kappa,theta,xi,rho,N) → price\n# smile_comparison(params_list) → vol smile plots for different ρ\n# Euler vs QE discretisation comparison"},
+{t:"Heston calibration to market vol surface",ds:"Calibration: find (κ,θ,ξ,ρ,v₀) that minimise Σ(model_IV - market_IV)². Use Heston semi-analytical (characteristic function) for speed. Optimise with scipy. Practical: download real options chain and calibrate.",dy:"Fri",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Heston calibrator",ds:"Create heston_calibration.py: semi-analytical Heston price via char function + FFT → objective function (IV error) → calibrate with scipy.optimize.differential_evolution. Test on real AAPL options surface.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# heston_char_func(u, S, K, T, r, v0, kappa, theta, xi, rho) → complex\n# heston_analytical(S,K,T,r,v0,kappa,theta,xi,rho) → price\n# calibrate_heston(market_chain, S, r) → {kappa,theta,xi,rho,v0}\n# plot: market IV vs model IV surface → calibration quality"}
+]},
+{id:"w7",t:"Time Series, GARCH & Cointegration",d:"May W3",
+res:[
+{n:"Tsay: Analysis of Financial Time Series Ch1-4",u:"https://www.wiley.com/en-us/Analysis+of+Financial+Time+Series-p-9780470414354"},
+{n:"StatQuest: Time Series",u:"https://www.youtube.com/playlist?list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1"},
+{n:"statsmodels Time Series",u:"https://www.statsmodels.org/stable/tsa.html"},
+{n:"Ernest Chan: Algorithmic Trading Ch3-5",u:"https://www.wiley.com/en-us/Algorithmic+Trading-p-9781118460146"}
+],
+tasks:[
+{t:"Stationarity, ACF/PACF, unit root tests",ds:"Stationary = constant mean & variance over time. Returns are ~stationary, prices are not. ACF measures serial correlation. ADF test: null = unit root (non-stationary). KPSS: null = stationary. Always test both.",dy:"Mon",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Stationarity testing toolkit",ds:"Create time_series_tools.py: ADF + KPSS tests on price levels, returns, log returns. ACF/PACF plots. Test on real stock data (AAPL, SPY). Conclusion: prices have unit root, returns are stationary.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# stationarity_report(series) → {adf_stat, adf_pval, kpss_stat, kpss_pval}\n# acf_pacf_plot(returns, lags=40) → figure\n# batch_test(tickers) → DataFrame of test results\n# Use statsmodels.tsa.stattools"},
+{t:"ARIMA & GARCH: model estimation & forecasting",ds:"ARIMA: model mean of returns (usually AR(1) or MA(1) is enough). GARCH: model volatility clustering (σ²_t depends on past σ² and ε²). Combined: ARMA-GARCH captures both mean and variance dynamics.",dy:"Tue",bk:"theory",g:"finance",h:1.5},
+{t:"Build: ARMA-GARCH forecaster",ds:"Create garch_forecaster.py: fit GARCH(1,1) to S&P 500 returns → forecast 1-day, 5-day, 20-day conditional volatility → compare forecast vs realised vol → use for VaR: VaR = μ + z_α * σ_forecast.",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# fit_garch(returns, p=1, q=1) → model with params\n# forecast_vol(model, horizon) → vol_forecast[horizon]\n# var_garch(returns, model, alpha=0.01) → VaR estimate\n# backtest: rolling 1-day VaR forecast vs actual losses"},
+{t:"Cointegration: Engle-Granger & Johansen",ds:"Two non-stationary series are cointegrated if a linear combination is stationary. Test: (1) Engle-Granger: regress Y on X, test residuals for stationarity. (2) Johansen: multivariate, finds all cointegrating relationships.",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Cointegration pair finder",ds:"Create cointegration_finder.py: screen all pairs in a universe (e.g., 50 stocks) → Engle-Granger test on each → rank by t-statistic → Johansen test on top pairs → output ranked pairs with spread half-lives.",dy:"Wed",bk:"build",g:"code",h:1.5,cd:"# eg_test(y, x) → {t_stat, p_value, hedge_ratio, half_life}\n# johansen_test(y, x) → {trace_stat, eigenvalue_stat, rank}\n# screen_universe(prices_df) → ranked_pairs_df\n# half_life(spread) → days (from OU process: HL = -ln(2)/ln(β))"},
+{t:"Apply: Start StatArb Signal Generator project",ds:"Create statarb-signal-generator/ repo. Module 1: PairSelector class with screen_universe(), test_cointegration(), rank_pairs(). Use real data: download 1 year of S&P 500 constituent prices.",dy:"Wed",bk:"apply",g:"project",h:1},
+{t:"Kalman filter: state-space models for finance",ds:"State: x_t = A*x_{t-1} + w. Observation: y_t = H*x_t + v. Kalman filter estimates hidden state from noisy observations. Finance use: dynamic hedge ratio (state = β_t, observation = spread). β adapts over time.",dy:"Thu",bk:"theory",g:"math",h:1.5},
+{t:"Build: Kalman filter for dynamic hedge ratios",ds:"Create kalman_hedge.py: implement Kalman filter from scratch → estimate time-varying hedge ratio between cointegrated pair → compare: static OLS β vs Kalman dynamic β → show Kalman adapts to regime changes.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# class KalmanFilter(delta, Ve, R)\n# filter(y, x) → betas_t, Vs_t (time series of state estimates)\n# compare_static_vs_dynamic(y, x) → plot of OLS β vs Kalman β_t\n# spread_with_kalman(y, x, betas) → dynamic spread"},
+{t:"Ornstein-Uhlenbeck process & mean reversion speed",ds:"OU: dx = κ(μ-x)dt + σdW. Mean-reverting: x pulled towards μ with speed κ. Half-life = ln(2)/κ. For StatArb: spread follows OU → estimate κ from data → trade when spread > 2σ from mean, exit at mean.",dy:"Fri",bk:"theory",g:"finance",h:1.5},
+{t:"Build: OU parameter estimator & signal generator",ds:"Create ou_signal.py: estimate (κ, μ, σ) from spread via MLE or regression. Generate z-score signals: enter at ±2σ, exit at ±0.5σ. Compute: expected time to mean reversion, optimal entry/exit thresholds.",dy:"Fri",bk:"build",g:"code",h:1.5,cd:"# ou_params(spread) → {kappa, mu, sigma, half_life}\n# z_score(spread, window) → z_score_series\n# generate_signals(z_score, entry=2, exit=0.5) → signals\n# expected_reversion_time(kappa, current_z) → days"}
+]},
+{id:"w8",t:"Backtesting & Risk Foundations",d:"May W4",
+res:[
+{n:"de Prado: Advances in Financial ML Ch7-10 (Backtesting)",u:"https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086"},
+{n:"McNeil: Quantitative Risk Management Ch2-4",u:"https://press.princeton.edu/books/hardcover/9780691166278/quantitative-risk-management"},
+{n:"VaR Explained (Risk.net)",u:"https://www.risk.net/definition/value-at-risk-var"}
+],
+tasks:[
+{t:"Backtesting pitfalls: look-ahead bias, survivorship, overfitting",ds:"De Prado Ch7: backtests lie. Common mistakes: using future data, ignoring delisted stocks, overfitting to historical patterns. Walk-forward: train on [0,T], test on [T,T+k], roll forward. Never optimise on test data.",dy:"Mon",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Event-driven backtester with realistic costs",ds:"Create backtester.py: event-driven architecture. Process signals → generate orders → fill with slippage model → track positions & P&L. Include: commission ($0.005/share), slippage (0.1% impact), borrowing costs for shorts.",dy:"Mon",bk:"build",g:"code",h:1.5,cd:"# class Backtester(initial_capital, commission, slippage)\n# run(signals_df, prices_df) → BacktestResult\n# class BacktestResult: equity_curve, trades, metrics\n# metrics: sharpe, max_drawdown, calmar, win_rate, avg_hold_time"},
+{t:"VaR: Historical, Parametric, Monte Carlo methods",ds:"VaR(α) = loss exceeded with probability α. Historical: sort losses, take α-quantile. Parametric: assume Normal, VaR = μ + z_α*σ. MC: simulate portfolio value, take quantile. Expected Shortfall: average loss beyond VaR.",dy:"Tue",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Multi-method VaR engine",ds:"Create var_engine.py: compute VaR using all 3 methods for a multi-asset portfolio. Add ES (CVaR). Backtest: rolling 1-year VaR → count exceptions → Kupiec test (should be ~α% of days).",dy:"Tue",bk:"build",g:"code",h:1.5,cd:"# var_historical(returns, alpha=0.01) → VaR\n# var_parametric(returns, alpha=0.01) → VaR\n# var_montecarlo(returns, cov, alpha, N_sims) → VaR\n# expected_shortfall(returns, alpha) → ES\n# kupiec_test(exceptions, N, alpha) → {test_stat, p_value}"},
+{t:"Apply: Integrate backtest + VaR into StatArb project",ds:"Run cointegration signals through backtester. Compute rolling VaR on strategy P&L. Generate tearsheet: equity curve, drawdown, monthly returns, risk metrics. This is what you show in interviews.",dy:"Wed",bk:"apply",g:"project",h:1.5},
+{t:"Stress testing: historical scenarios",ds:"Replay 2008 GFC, 2020 COVID, 2022 rate shock on your portfolio. Compute: max drawdown, time to recovery, worst day. Hypothetical: what if vol doubles? What if correlations go to 1?",dy:"Wed",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Stress testing framework",ds:"Create stress_test.py: apply historical scenarios (2008, 2020) to current portfolio → compute stressed VaR and P&L → generate report. Add hypothetical: user-defined shocks to risk factors.",dy:"Thu",bk:"build",g:"code",h:1.5,cd:"# historical_stress(portfolio, scenario_returns) → stressed_pnl\n# hypothetical_stress(portfolio, factor_shocks) → stressed_pnl\n# stress_report(results) → formatted summary\n# Scenarios: GFC_2008, COVID_2020, RATE_SHOCK_2022"},
+{t:"Apply: StatArb complete backtest with analytics",ds:"Full StatArb pipeline: screen pairs → generate Kalman signals → backtest with costs → compute VaR → stress test → generate comprehensive tearsheet. Push complete module to GitHub with README and notebooks.",dy:"Thu",bk:"apply",g:"project",h:1.5},
+{t:"Month 2 review: can you explain risk-neutral pricing?",ds:"Self-test: derive BS from Itô. Explain Girsanov. Write Heston SDE. Code a Kalman filter from memory. Calculate VaR 3 ways. If you can do all 5, Month 2 is solid. Identify gaps for Month 3.",dy:"Fri",bk:"theory",g:"math",h:1.5},
+{t:"Build: Month 2 integration & project polish",ds:"Ensure options-pricing-engine has: BS + MC + FDM + Heston modules, all tested. StatArb has: pair selection + Kalman + backtest. Both Dockerised with README. Run full CI pipeline.",dy:"Fri",bk:"apply",g:"project",h:1.5}
+]}
+]},
+// ====== MONTHS 3-6 (abbreviated structure, same depth) ======
+{id:"m3",name:"Month 3 — Risk, Fixed Income & Portfolio",sub:"VaR/ES Deep Dive + Bond Pricing + Factor Models + Risk Engine Start",color:"am",
+goals:[
+{l:"Math",c:"var(--bl)",t:"Fourier methods, numerical integration, optimisation under constraints",m:"FFT pricer working, constrained optimiser built"},
+{l:"Code",c:"var(--ac)",t:"DS&A fluency, Docker/CI-CD mastery, database setup",m:"TimescaleDB pipeline, full CI/CD on all projects"},
+{l:"Finance",c:"var(--am)",t:"Bond pricing, yield curves, swap valuation, factor risk models",m:"Yield curve bootstrapper + factor risk model built"},
+{l:"Project",c:"var(--vi)",t:"Risk Analytics Engine: VaR + ES + stress testing + factor decomposition",m:"Risk engine with interactive Dash dashboard"}
+],
+weeks:[
+{id:"w9",t:"Fixed Income: Bonds, Curves & Duration",d:"Jun W1",
+res:[{n:"Hull Ch4 (Interest Rates)",u:"https://www-2.rotman.utoronto.ca/~hull/ofod/index.html"},{n:"Fabozzi: Fixed Income Analysis Ch1-5",u:"https://www.wiley.com/en-gb/Fixed+Income+Analysis-p-9781119628132"},{n:"QuantLib: Yield Curves",u:"https://quantlib-python-docs.readthedocs.io/en/latest/termstructures.html"}],
+tasks:[
+{t:"Bond pricing: YTM, duration, convexity, DV01",ds:"Price = Σ CF_i * e^{-y*t_i}. Duration = -dP/dy * 1/P ≈ weighted average time. Convexity = d²P/dy². DV01 = dollar value of 1bp yield change. Build: bond_analytics(face, coupon, maturity, yield) → {price, duration, convexity, dv01}.",dy:"Mon",bk:"theory",g:"finance",h:1.5},
+{t:"Build: Bond analytics engine",dy:"Mon",bk:"build",g:"code",h:1.5,ds:"Create bond_pricer.py with class Bond(face, coupon_rate, maturity, freq). Methods: price(yield), duration(yield), convexity(yield), dv01(yield). Test: verify dP ≈ -Duration*P*dy + ½*Convexity*P*dy².",cd:"# class Bond(face, coupon_rate, maturity, freq)\n# price(y) → float, duration(y) → float, convexity(y) → float\n# portfolio_duration(bonds, weights) → float\n# immunize(liability_duration, bonds) → weights"},
+{t:"Yield curve bootstrapping: strips, swaps, futures",dy:"Tue",bk:"theory",g:"finance",h:1.5,ds:"Bootstrap zero curve from market instruments: deposits (short end), futures (middle), swaps (long end). Interpolation: linear, cubic spline, Nelson-Siegel. Forward rates from zero rates: f(t1,t2)=(z2*t2-z1*t1)/(t2-t1)."},
+{t:"Build: Yield curve bootstrapper",dy:"Tue",bk:"build",g:"code",h:1.5,ds:"Create yield_curve.py: take market deposit rates + swap rates → bootstrap zero curve → compute forward curve → Nelson-Siegel fit. Interpolate with cubic spline.",cd:"# bootstrap(deposits, swaps) → zero_rates[]\n# forward_rate(zero_curve, t1, t2) → float\n# nelson_siegel_fit(maturities, yields) → {beta0, beta1, beta2, tau}\n# plot: zero curve, forward curve, NS fit"},
+{t:"Short-rate models: Vasicek & CIR",dy:"Wed",bk:"theory",g:"finance",h:1.5,ds:"Vasicek: dr = κ(θ-r)dt + σdW. Allows negative rates. CIR: dr = κ(θ-r)dt + σ√r*dW. Non-negative. Both have closed-form bond prices. Calibrate to yield curve."},
+{t:"Build: Vasicek/CIR bond pricer & calibrator",dy:"Wed",bk:"build",g:"code",h:1.5,ds:"Create short_rate.py: Vasicek bond price (analytical) + CIR bond price → calibrate to market yield curve via least squares → simulate rate paths → price bonds via simulation.",cd:"# vasicek_bond(r0, kappa, theta, sigma, T) → price\n# cir_bond(r0, kappa, theta, sigma, T) → price\n# calibrate_vasicek(market_curve) → {kappa, theta, sigma}\n# simulate_rates(model, N_paths, T) → rate_paths"},
+{t:"Apply: Start Risk Analytics Engine project",dy:"Wed",bk:"apply",g:"project",h:1,ds:"Create risk-analytics-engine/ repo. Module 1: VaR engine (3 methods). Module 2: Stress testing. Module 3: Factor risk model. Module 4: Dashboard."},
+{t:"Factor risk models: PCA-based & Fama-French",dy:"Thu",bk:"theory",g:"finance",h:1.5,ds:"PCA on returns → eigenvectors = statistical factors. Fama-French: market, size (SMB), value (HML). Risk decomposition: total_var = factor_var + specific_var. Attribution: which factor drove P&L?"},
+{t:"Build: Factor risk model with PCA",dy:"Thu",bk:"build",g:"code",h:1.5,ds:"Create factor_model.py: PCA on equity returns → extract top-5 factors → regress each stock on factors → compute factor betas → risk decomposition → attribution report.",cd:"# fit_pca_model(returns, n_factors=5) → {factors, loadings, explained_var}\n# risk_decomposition(portfolio, model) → {factor_risk, specific_risk}\n# risk_attribution(portfolio, model) → {factor_contributions}\n# plot: factor exposure heatmap"},
+{t:"Portfolio construction: Black-Litterman model",dy:"Fri",bk:"theory",g:"finance",h:1.5,ds:"BL combines market equilibrium with investor views. Prior: CAPM equilibrium returns. Views: 'Tech will outperform by 2%'. Posterior: blended return estimate. Solves MVO's sensitivity to input estimates."},
+{t:"Build: Black-Litterman optimiser",dy:"Fri",bk:"build",g:"code",h:1.5,ds:"Create black_litterman.py: compute implied equilibrium returns → add investor views → posterior returns → optimal portfolio. Compare: MVO vs BL allocations.",cd:"# implied_returns(cov, market_weights, risk_aversion) → returns\n# bl_posterior(implied, P, Q, omega, cov, tau) → blended_returns\n# optimal_portfolio(bl_returns, cov) → weights\n# Compare: BL vs MVO stability under perturbed inputs"}
+]},
+{id:"w10",t:"Microstructure, Execution & DS&A",d:"Jun W2",res:[{n:"Almgren-Chriss (2001) paper",u:"https://www.math.nyu.edu/~almgren/papers/optliq.pdf"},{n:"CLRS: Algorithms Ch1-4,6",u:"https://mitpress.mit.edu/9780262046305/"},{n:"LeetCode Quant Problems",u:"https://leetcode.com/"}],
+tasks:[
+{t:"Order book dynamics & market impact",dy:"Mon",bk:"theory",g:"finance",h:1.5,ds:"L2 order book: bids & asks with sizes. Spread = best ask - best bid. Market impact: large orders move prices. Kyle's lambda: ΔP = λ*Q. Almgren-Chriss: optimal execution minimises impact + risk."},
+{t:"Build: Order book simulator & impact model",dy:"Mon",bk:"build",g:"code",h:1.5,ds:"Create orderbook.py: class OrderBook with add_order(), cancel(), match(). Simulate: market orders consume liquidity → measure impact. Implement Almgren-Chriss optimal trajectory.",cd:"# class OrderBook: add_limit(side,price,qty), market_order(side,qty)\n# impact_model(order_size, book_depth) → expected_impact\n# almgren_chriss(total_qty, T, sigma, eta, lambda_) → trajectory"},
+{t:"Hash tables & BST for financial data structures",dy:"Tue",bk:"theory",g:"code",h:1.5,ds:"Hash table: O(1) lookup for order IDs. BST: sorted price levels in order book. Heap: priority queue for time-priority matching. Understand when to use each. LeetCode practice: 2-3 medium problems."},
+{t:"Build: Efficient order book with BST + hash map",dy:"Tue",bk:"build",g:"code",h:1.5,ds:"Create efficient_orderbook.py: price levels in sorted tree (sortedcontainers.SortedDict), orders indexed by hash map. Benchmark: process 1M orders, measure latency.",cd:"# class EfficientOrderBook using SortedDict + dict\n# Benchmark: 1M add/cancel/match operations\n# Compare: naive list vs BST-based vs hash-based"},
+{t:"DP & graph algorithms for quant interviews",dy:"Wed",bk:"theory",g:"code",h:1.5,ds:"DP: break problem into subproblems. Classic quant DP: American option (backward induction IS dynamic programming). Graph: shortest path = minimum cost routing. LeetCode: 3 medium DP problems."},
+{t:"Build: American option via DP + LeetCode solutions",dy:"Wed",bk:"build",g:"code",h:1.5,ds:"Reframe American option pricing as DP: value(S,t) = max(exercise, hold). Implement generic DP framework. Solve 5 LeetCode problems (arrays, DP, trees) timed at 20min each.",cd:"# american_option_dp(S_grid, t_grid, payoff, continuation) → prices\n# Generic: dp_solve(states, transitions, base_cases) → values\n# LeetCode: 5 problems, Python solutions with complexity analysis"},
+{t:"Apply: Risk engine factor + VaR modules",dy:"Wed",bk:"apply",g:"project",h:1,ds:"Integrate factor_model.py and var_engine.py into risk-analytics-engine. Add: portfolio risk decomposition, rolling VaR with Kupiec backtest. Write tests."},
+{t:"TWAP, VWAP execution algorithms",dy:"Thu",bk:"theory",g:"finance",h:1.5,ds:"TWAP: split order equally over time. VWAP: split proportional to historical volume profile. IS (Implementation Shortfall): minimise gap between decision price and execution price. Each has trade-offs."},
+{t:"Build: TWAP/VWAP execution simulator",dy:"Thu",bk:"build",g:"code",h:1.5,ds:"Create execution_algos.py: simulate TWAP & VWAP execution with market impact. Compare: total cost = spread cost + impact cost. Benchmark against naive market order.",cd:"# twap_schedule(total_qty, n_periods) → schedule[]\n# vwap_schedule(total_qty, volume_profile) → schedule[]\n# simulate_execution(schedule, price_path, impact_model) → avg_price, cost"},
+{t:"Docker, CI/CD & testing for all projects",dy:"Fri",bk:"build",g:"code",h:1.5,ds:"Dockerise all 3 projects. Add GitHub Actions: lint (ruff) → test (pytest) → build (Docker) on every push. Add pre-commit hooks. Write integration tests."},
+{t:"Apply: Push all 3 repos with CI green badges",dy:"Fri",bk:"apply",g:"project",h:1,ds:"Final polish: README badges, architecture diagrams, example notebooks. All tests passing, Docker builds working, CI/CD green. This is your portfolio."}
+]},
+{id:"w11",t:"Classical ML for Finance",d:"Jun W3",res:[{n:"de Prado: AFML Ch3-6",u:"https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086"},{n:"StatQuest: ML Fundamentals",u:"https://www.youtube.com/c/joshstarmer"},{n:"sklearn Documentation",u:"https://scikit-learn.org/stable/user_guide.html"}],
+tasks:[
+{t:"Linear & logistic regression with regularisation",dy:"Mon",bk:"theory",g:"ml",h:1.5,ds:"Ridge (L2): shrinks coefficients. LASSO (L1): sets some to zero (feature selection). Elastic Net: combines both. Financial use: predict returns from 50 features → LASSO selects the 5 that matter."},
+{t:"Build: LASSO alpha signal predictor",dy:"Mon",bk:"build",g:"code",h:1.5,ds:"Create ml_signals.py: 20 technical features (RSI, MACD, BB, etc.) + 5 fundamental → LASSO regression → predict next-day returns → rank stocks → long top decile, short bottom.",cd:"# feature_pipeline(prices_df) → features_df (20+ features)\n# lasso_model(features, returns, alpha) → model, selected_features\n# predict_rank(model, features) → rankings\n# Walk-forward: train on 2yr, predict 1mo, roll"},
+{t:"Random forests & XGBoost for alpha",dy:"Tue",bk:"theory",g:"ml",h:1.5,ds:"Trees handle non-linearity and interactions. RF: bag of trees → reduces variance. XGBoost: sequential trees correcting errors → reduces bias. Feature importance tells you WHICH signals matter most."},
+{t:"Build: XGBoost alpha model with SHAP",dy:"Tue",bk:"build",g:"code",h:1.5,ds:"Create xgboost_alpha.py: XGBoost classifier (up/down prediction) → walk-forward backtest → SHAP values for explainability → feature importance ranking. Compare: RF vs XGBoost accuracy.",cd:"# train_xgb(X_train, y_train, params) → model\n# walk_forward_cv(data, train_window, test_window) → predictions\n# shap_analysis(model, X_test) → shap_values, feature_importance\n# backtest_ml_strategy(predictions, prices) → performance_metrics"},
+{t:"Purged k-fold CV & walk-forward validation",dy:"Wed",bk:"theory",g:"ml",h:1.5,ds:"Time series data: can't use random CV (data leakage). Purged k-fold: gap between train/test to prevent leakage. Combinatorial purged CV: multiple train/test paths. Walk-forward: most realistic."},
+{t:"Build: Purged CV framework",dy:"Wed",bk:"build",g:"code",h:1.5,ds:"Create purged_cv.py: implement PurgedKFold and WalkForwardCV. Test: show that unpurged CV gives inflated accuracy vs purged. Critical for any ML-in-finance work.",cd:"# class PurgedKFold(n_splits, purge_gap)\n# class WalkForwardCV(train_period, test_period, step)\n# compare_cv_methods(model, data) → {unpurged_acc, purged_acc, wf_acc}\n# Demonstrate: unpurged overestimates by 5-15%"},
+{t:"Apply: ML module for StatArb signal enhancement",dy:"Wed",bk:"apply",g:"project",h:1,ds:"Add ML to StatArb: use XGBoost to predict which signals will be profitable (signal quality classifier). Features: z-score, half-life, correlation stability, vol regime."},
+{t:"Deep Learning: LSTM for volatility forecasting",dy:"Thu",bk:"theory",g:"ml",h:1.5,ds:"LSTM captures long-term dependencies in sequences. For vol forecasting: input = past 60 days of returns/vol features → predict next 5-day realised vol. Compare LSTM vs GARCH forecasts."},
+{t:"Build: LSTM vol forecaster in PyTorch",dy:"Thu",bk:"build",g:"code",h:1.5,ds:"Create lstm_vol.py: PyTorch LSTM → sequence of features → vol forecast. Train/val/test split (temporal). Evaluate: RMSE, MAE vs GARCH benchmark. Hyperparameter tune with Optuna.",cd:"# class VolLSTM(nn.Module): input_size, hidden_size, n_layers\n# train_model(model, train_loader, val_loader, epochs) → best_model\n# forecast(model, features) → vol_predictions\n# Compare: LSTM RMSE vs GARCH RMSE on test set"},
+{t:"NLP: FinBERT sentiment for trading signals",dy:"Fri",bk:"theory",g:"ml",h:1.5,ds:"FinBERT: BERT fine-tuned on financial text. Input: news headline → output: positive/negative/neutral. Use as feature: daily sentiment score from 500+ news articles → does sentiment predict returns?"},
+{t:"Build: FinBERT news sentiment pipeline",dy:"Fri",bk:"build",g:"code",h:1.5,ds:"Create news_sentiment.py: scrape/load financial headlines → FinBERT inference → daily sentiment score → merge with returns → test predictive power via regression.",cd:"# sentiment_score(text) → {positive, negative, neutral}\n# daily_sentiment(headlines_df) → sentiment_series\n# merge_with_returns(sentiment, returns) → combined_df\n# predictive_test(combined) → {correlation, regression_stats}"}
+]},
+{id:"w12",t:"Interview Prep & Final Polish",d:"Jun W4",res:[{n:"Heard on the Street — Crack",u:"https://www.amazon.co.uk/Heard-Street-Quantitative-Questions-Interviews/dp/0994138695"},{n:"Wilmott FAQ",u:"https://www.wiley.com/en-us/Frequently+Asked+Questions+in+Quantitative+Finance-p-9780470058268"},{n:"LeetCode (Medium/Hard)",u:"https://leetcode.com/"},{n:"QuantNet Forums",u:"https://quantnet.com/"}],
+tasks:[
+{t:"Probability puzzles: 20 classic problems",dy:"Mon",bk:"theory",g:"interview",h:1.5,ds:"Monty Hall, birthday paradox, coupon collector, gambler's ruin, broken stick triangle, dice games, card probabilities. Solve analytically → verify each with Monte Carlo simulation."},
+{t:"Build: MC puzzle verifier",dy:"Mon",bk:"build",g:"interview",h:1.5,ds:"Create puzzle_verify.py: for each classic puzzle, write analytical solution + MC simulation. E.g., birthday problem: simulate 10K rooms, count collisions, compare with 1-Π(1-k/365).",cd:"# monty_hall_sim(N=100000, switch=True) → win_rate\n# birthday_paradox_sim(room_size, N=100000) → collision_rate\n# coupon_collector_sim(n_coupons, N=100000) → avg_trials\n# Compare: analytical vs simulated for each"},
+{t:"Stochastic calc interview questions",dy:"Tue",bk:"theory",g:"interview",h:1.5,ds:"Practice: derive BS from scratch in 10 min. Explain risk-neutral pricing. What's E[W_t²]? What's E[e^{σW_t}]? Price a digital option. Why is Vega positive? What happens to Delta as σ→0?"},
+{t:"Build: Timed coding challenges",dy:"Tue",bk:"build",g:"interview",h:1.5,ds:"Timed exercises: implement BS in 5 min, MC pricer in 10 min, VaR calculator in 10 min, Kalman filter in 15 min. Time yourself. Repeat until each is automatic.",cd:"# Timer: implement each from scratch under time pressure\n# bs_price() in 5 min, mc_european() in 10 min\n# var_historical() in 10 min, kalman_filter() in 15 min"},
+{t:"LeetCode: 10 medium problems (quant focus)",dy:"Wed",bk:"theory",g:"interview",h:1.5,ds:"Focus: arrays (two sum, max subarray), DP (climbing stairs, coin change, longest subsequence), trees (validate BST, level order). Aim: 20 min per problem."},
+{t:"Build: System design preparation",dy:"Wed",bk:"build",g:"interview",h:1.5,ds:"Write design docs for 3 systems: (1) Real-time options pricing service, (2) Risk monitoring dashboard, (3) Algorithmic execution engine. Include: architecture, data flow, scaling, tech stack.",cd:"# Design doc template:\n# 1. Requirements (functional + non-functional)\n# 2. Architecture diagram (components + data flow)\n# 3. Data model (schemas, storage choices)\n# 4. Scaling strategy (horizontal, caching, queues)"},
+{t:"Apply: 3 projects portfolio-ready on GitHub",dy:"Wed",bk:"apply",g:"project",h:1,ds:"Final check: all 3 repos have passing CI, Docker support, comprehensive README with architecture diagram, example notebooks, and clean code. This is your interview portfolio."},
+{t:"Behavioural prep: STAR stories",dy:"Thu",bk:"theory",g:"interview",h:1.5,ds:"Prepare 10 STAR stories: led testing automation (40% efficiency gain), built Financial Intelligence Terminal, managed 12 consecutive sprints, resolved cross-team conflicts, learned quant finance self-taught."},
+{t:"Mock interview: full quant dev simulation",dy:"Thu",bk:"apply",g:"interview",h:1.5,ds:"Use AI (Claude/GPT) as interviewer. Full simulation: 15min probability, 20min stochastic calc, 20min live coding, 15min system design, 10min behavioural. Record and review."},
+{t:"Final review: identify gaps, plan next quarter",dy:"Fri",bk:"theory",g:"math",h:1.5,ds:"Self-assessment across all 5 phases. Score yourself 1-5 on each topic. Identify top 5 gaps. Plan Months 4-6: deeper ML, RL, advanced risk, interview drilling."},
+{t:"Dissertation: proposal draft complete",dy:"Fri",bk:"apply",g:"finance",h:1.5,ds:"Finalise 3-page dissertation proposal: research question, literature review summary, data description, methodology (staggered DiD + ML), expected contributions. Send to supervisor."}
+]}
 ]}
 ];
-const RT=[{t:"06:30–07:00",a:"Anki flashcards — math & finance terms",d:"30m"},{t:"07:00–10:00",a:"Deep Math / Theory — proofs, derivations, textbooks",d:"3h"},{t:"10:00–10:30",a:"Break — walk, stretch, no screens",d:"30m"},{t:"10:30–12:30",a:"Python Implementation — code the morning's math",d:"2h"},{t:"12:30–13:30",a:"Lunch break",d:"1h"},{t:"13:30–15:30",a:"Quant Project / Finance study",d:"2h"},{t:"15:30–16:00",a:"Break — tea, stretching",d:"30m"},{t:"16:00–17:30",a:"DS&A / Coding / Interview Prep",d:"1.5h"},{t:"17:30–18:30",a:"Dissertation / Literature Review",d:"1h"},{t:"18:30–19:00",a:"Day review — git commit, plan tomorrow",d:"30m"},{t:"20:00–21:00",a:"Optional: light reading or Anki",d:"1h"}];
-const RS=[{c:"Linear Algebra",i:"A",its:["<strong>Strang</strong> — Intro to Linear Algebra","<strong>3Blue1Brown</strong> — Essence of LinAlg","<strong>Axler</strong> — Linear Algebra Done Right","<strong>MIT OCW 18.06</strong>"]},{c:"Probability",i:"P",its:["<strong>Blitzstein</strong> — Stat110","<strong>Casella & Berger</strong> — Statistical Inference","<strong>Wasserman</strong> — All of Statistics","<strong>MIT OCW 18.05</strong>"]},{c:"Stochastic Calc",i:"∫",its:["<strong>Shreve</strong> — Stoch Calc I & II","<strong>Björk</strong> — Arbitrage Theory","<strong>Oksendal</strong> — SDEs","<strong>Wilmott</strong> — QF"]},{c:"Derivatives",i:"Δ",its:["<strong>Hull</strong> — Options & Derivatives","<strong>Gatheral</strong> — Volatility Surface","<strong>Joshi</strong> — Math Finance","<strong>Taleb</strong> — Dynamic Hedging"]},{c:"Programming",i:"</>",its:["<strong>Fluent Python</strong> — Ramalho","<strong>Effective C++</strong> — Meyers","<strong>CLRS</strong> — Algorithms","<strong>GoF</strong> — Design Patterns"]},{c:"Machine Learning",i:"θ",its:["<strong>de Prado</strong> — Financial ML","<strong>Bishop</strong> — PRML","<strong>Goodfellow</strong> — Deep Learning","<strong>Sutton</strong> — RL Intro"]},{c:"Risk & Portfolio",i:"⚠",its:["<strong>McNeil</strong> — Quant Risk Mgmt","<strong>Meucci</strong> — Risk & Allocation","<strong>Grinold</strong> — Active Portfolio","<strong>Fabozzi</strong> — Fixed Income"]},{c:"Interview",i:"🎯",its:["<strong>Crack</strong> — Heard on the Street","<strong>Wilmott</strong> — FAQ Quant Finance","<strong>Zhou</strong> — Practical Guide","<strong>Green Book</strong> — 150 Questions"]}];
-const IT=[{c:"Probability & Brainteasers",co:"blu",its:["Coin: expected flips HH vs HT","Monty Hall, birthday, coupon collector","Gambler's ruin, random walk","Conditional expectation puzzles","Uniform from biased coins","Dice optimal stopping","Bayes in trading","Card probabilities"]},{c:"Stoch Calc & Derivatives",co:"amb",its:["Derive BS from scratch","Put-call parity: prove it","Greeks intuition: Γ vs spot","Why Vega positive both ways?","Price digital analytically + MC","Explain risk-neutral simply","Delta as σ→0, σ→∞","American early exercise logic"]},{c:"Coding & System Design",co:"acc",its:["BS in 15 minutes","MC pricer + variance reduction","Limit order book structure","Design: real-time risk system","Design: pricing service at scale","Kalman filter from scratch","GARCH(1,1) MLE","LeetCode medium-hard"]}];
 
-const K='qdp_v2';let S={};
-function ld(){try{S=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){S={};}}
-function sv(){try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}}
+// ====== ROUTINE ======
+const RT=[
+{t:"07:00–07:30",a:"☕ Wake + Anki review (spaced repetition: formulas, definitions, Python snippets)",d:"30m"},
+{t:"07:30–09:00",a:"🧠 Theory Block — Math or finance theory with AI assistance (ask Claude to explain, derive, quiz you)",d:"1.5h"},
+{t:"09:00–09:15",a:"Break — walk, stretch",d:"15m"},
+{t:"09:15–10:45",a:"💻 Build Block — Code implementation of morning's theory. Write real Python, push to GitHub",d:"1.5h"},
+{t:"10:45–11:00",a:"Break",d:"15m"},
+{t:"11:00–12:00",a:"🔬 Apply Block — Project work, interview prep, or dissertation. Connect theory to real applications",d:"1h"},
+{t:"12:00–12:30",a:"📝 Day review — git commit, update planner, note questions for tomorrow's AI session",d:"30m"},
+{t:"Evening",a:"Optional: watch one 3Blue1Brown/StatQuest/QuantPy video (15-30min) on tomorrow's topic as preview",d:"30m"}
+];
+
+// ====== RESOURCES (with real URLs) ======
+const RS=[
+{c:"Linear Algebra",i:"Σ",its:[
+'<strong>3Blue1Brown</strong>: <a href="https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank">Essence of Linear Algebra</a> — best visual intuition',
+'<strong>MIT 18.06</strong>: <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/" target="_blank">Gilbert Strang Lectures</a> — complete course',
+'<strong>Khan Academy</strong>: <a href="https://www.khanacademy.org/math/linear-algebra" target="_blank">Linear Algebra</a> — fundamentals practice',
+'<strong>Strang</strong> — Introduction to Linear Algebra (Ch 1-6)'
+]},
+{c:"Probability & Statistics",i:"P",its:[
+'<strong>Harvard Stat110</strong>: <a href="https://youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo" target="_blank">Blitzstein Lectures</a> — gold standard',
+'<strong>StatQuest</strong>: <a href="https://www.youtube.com/c/joshstarmer" target="_blank">Josh Starmer</a> — clear visual explanations',
+'<strong>MIT 18.05</strong>: <a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/" target="_blank">Intro to Prob & Stats</a>',
+'<strong>Blitzstein & Hwang</strong> — Intro to Probability (textbook)'
+]},
+{c:"Stochastic Calculus",i:"∫",its:[
+'<strong>MIT 18.S096</strong>: <a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/" target="_blank">Math with Applications in Finance</a>',
+'<strong>Shreve</strong> — Stochastic Calculus for Finance II (Ch 1-5)',
+'<strong>Björk</strong> — Arbitrage Theory in Continuous Time',
+'<strong>Wilmott</strong> — Paul Wilmott on Quantitative Finance'
+]},
+{c:"Derivatives & Pricing",i:"Δ",its:[
+'<strong>Hull</strong> — Options, Futures & Other Derivatives (Ch 13-21)',
+'<strong>QuantPy</strong>: <a href="https://www.youtube.com/@QuantPy" target="_blank">Options Pricing Videos</a>',
+'<strong>Gatheral</strong> — The Volatility Surface',
+'<strong>QuantLib</strong>: <a href="https://quantlib-python-docs.readthedocs.io/" target="_blank">Python Documentation</a>'
+]},
+{c:"Python & Programming",i:"</>",its:[
+'<strong>NumPy</strong>: <a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank">Quickstart Guide</a>',
+'<strong>Pandas</strong>: <a href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank">Getting Started</a>',
+'<strong>Real Python</strong>: <a href="https://realpython.com/" target="_blank">Tutorials</a> — practical Python',
+'<strong>Fluent Python</strong> — Luciano Ramalho (advanced)'
+]},
+{c:"Machine Learning",i:"θ",its:[
+'<strong>de Prado</strong> — <a href="https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086" target="_blank">Advances in Financial ML</a>',
+'<strong>fast.ai</strong>: <a href="https://course.fast.ai/" target="_blank">Practical Deep Learning</a>',
+'<strong>sklearn</strong>: <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank">User Guide</a>',
+'<strong>PyTorch</strong>: <a href="https://pytorch.org/tutorials/" target="_blank">Tutorials</a>'
+]},
+{c:"Risk & Portfolio",i:"⚠",its:[
+'<strong>McNeil</strong> — Quantitative Risk Management',
+'<strong>Meucci</strong> — Risk and Asset Allocation',
+'<strong>Grinold & Kahn</strong> — Active Portfolio Management',
+'<strong>Risk.net</strong>: <a href="https://www.risk.net/" target="_blank">Industry articles</a>'
+]},
+{c:"Interview Prep",i:"🎯",its:[
+'<strong>Crack</strong> — Heard on the Street',
+'<strong>Wilmott</strong> — FAQ in Quantitative Finance',
+'<strong>LeetCode</strong>: <a href="https://leetcode.com/" target="_blank">Coding Practice</a>',
+'<strong>QuantNet</strong>: <a href="https://quantnet.com/" target="_blank">Forums & Resources</a>'
+]}
+];
+
+// ============ STATE ============
+const K='qdp_v3';let S={};
+function ld(){try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function ck(id){return!!S[id]}
-function tg(id){S[id]=!S[id];if(!S[id])delete S[id];sv();R();}
-function ra(){if(confirm('Reset ALL progress?')){S={};sv();R();}}
+function tg(id){S[id]=!S[id];if(!S[id])delete S[id];sv();R()}
+function ra(){if(confirm('Reset ALL progress?')){S={};sv();R()}}
 ld();
-
-function gt(){return localStorage.getItem('qdp_th')||'dark';}
-function st(t){localStorage.setItem('qdp_th',t);document.documentElement.setAttribute('data-theme',t);}
-function tt(){st(gt()==='dark'?'light':'dark');rsf();}
+function gt(){return localStorage.getItem('qdp_th')||'dark'}
+function st(t){localStorage.setItem('qdp_th',t);document.documentElement.setAttribute('data-theme',t)}
+function tt(){st(gt()==='dark'?'light':'dark');rsf()}
 st(gt());
 
+// ============ STATS ============
 function ss(){let tot=0,dn=0,th=0,dh=0;const ps={};
-P.forEach(p=>{let pt=0,pd=0,pth=0,pdh=0;p.ws.forEach(w=>w.ts.forEach((tk,i)=>{const id=w.id+'-'+i;pt++;tot++;pth+=tk.h;th+=tk.h;if(ck(id)){pd++;dn++;pdh+=tk.h;dh+=tk.h;}}));ps[p.id]={t:pt,d:pd,th:pth,dh:pdh};});
-return{tot,dn,th,dh,ps};}
+M.forEach(m=>{let mt=0,md=0,mth=0,mdh=0;
+m.weeks.forEach(w=>w.tasks.forEach((tk,i)=>{const id=w.id+'-'+i;mt++;tot++;mth+=tk.h;th+=tk.h;if(ck(id)){md++;dn++;mdh+=tk.h;dh+=tk.h;}}));
+ps[m.id]={t:mt,d:md,th:mth,dh:mdh}});
+return{tot,dn,th,dh,ps}}
 
-let cv='dash';function go(v){cv=v;document.querySelectorAll('.vw').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
-let fi='all',se='';function sf(f){fi=f;rp();}function doF(){se=document.getElementById('SI').value.toLowerCase();rp();}
+// ============ VIEW SWITCH ============
+let cv='dash';function go(v){cv=v;document.querySelectorAll('.vw').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+let fi='all',se='';function sf(f){fi=f;rp()}function doF(){se=document.getElementById('SI').value.toLowerCase();rp()}
 const oP={},oW={};
-function tp2(id){oP[id]=!oP[id];const e=document.getElementById('pb-'+id),c=document.getElementById('pa-'+id);if(e)e.classList.toggle('sh',oP[id]);if(c)c.classList.toggle('op',oP[id]);}
-function tw(id){oW[id]=!oW[id];const e=document.getElementById('wb-'+id),c=document.getElementById('wa-'+id);if(e)e.classList.toggle('sh',oW[id]);if(c)c.classList.toggle('op',oW[id]);}
-function sp(id){oP[id]=true;go('dash');R();setTimeout(()=>{const e=document.getElementById('ph-'+id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},120);}
+function tp(id){oP[id]=!oP[id];const e=document.getElementById('pb-'+id),c=document.getElementById('pa-'+id);if(e)e.classList.toggle('sh',oP[id]);if(c)c.classList.toggle('op',oP[id])}
+function tw(id){oW[id]=!oW[id];const e=document.getElementById('wb-'+id),c=document.getElementById('wa-'+id);if(e)e.classList.toggle('sh',oW[id]);if(c)c.classList.toggle('op',oW[id])}
+function sp(id){oP[id]=true;go('dash');R();setTimeout(()=>{const e=document.getElementById('ph-'+id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},100)}
 
-const cv2=c=>'var(--'+c+')';const cd=c=>'var(--'+c+'d)';
+const cv2=c=>'var(--'+c+')';const cd2=c=>'var(--'+c+'d)';
 
+// ============ DAILY VIEW STATE ============
+let dWeek=null,dDay=null;
+function setDW(wid){dWeek=wid;dDay=null;rdds();rdd()}
+function setDD(d){dDay=d;rdd()}
+
+// ============ RENDER ============
 function R(){const s=ss();const pc=s.tot?Math.round(s.dn/s.tot*100):0;const hp=s.th?Math.round(s.dh/s.th*100):0;
 document.getElementById('SR').innerHTML=`
-<div class="sc"><div class="sl">Overall</div><div class="sn" style="color:var(--acc)">${pc}%</div><div class="ss">${s.dn}/${s.tot} tasks</div><div class="bt"><div class="bf" style="width:${pc}%;background:var(--acc)"></div></div></div>
-<div class="sc"><div class="sl">Hours</div><div class="sn" style="color:var(--blu)">${s.dh}</div><div class="ss">of ${s.th}h total</div><div class="bt"><div class="bf" style="width:${hp}%;background:var(--blu)"></div></div></div>
-<div class="sc"><div class="sl">Weeks</div><div class="sn" style="color:var(--amb)">${P.reduce((a,p)=>a+p.ws.length,0)}</div><div class="ss">${P.length} phases</div></div>
-<div class="sc"><div class="sl">Projects</div><div class="sn" style="color:var(--vio)">3</div><div class="ss">Pricing · StatArb · Risk</div></div>`;
-const tgs=['all','math','code','finance','ml','project','interview'];
-document.getElementById('PL').innerHTML=tgs.map(t=>`<button class="pi ${fi===t?'on':''}" onclick="sf('${t}')">${t==='all'?'All':t[0].toUpperCase()+t.slice(1)}</button>`).join('');
-rp();rsb(s,pc);rr();rrs();ri();}
+<div class="sc"><div class="sc-l">Progress</div><div class="sc-n" style="color:var(--ac)">${pc}%</div><div class="sc-s">${s.dn}/${s.tot} tasks</div><div class="bt" style="margin-top:8px"><div class="bf" style="width:${pc}%"></div></div></div>
+<div class="sc"><div class="sc-l">Hours</div><div class="sc-n" style="color:var(--bl)">${s.dh}h</div><div class="sc-s">of ${s.th}h total</div><div class="bt" style="margin-top:8px"><div class="bf" style="width:${hp}%;background:var(--bl)"></div></div></div>
+<div class="sc"><div class="sc-l">Weeks</div><div class="sc-n" style="color:var(--am)">${M.reduce((a,m)=>a+m.weeks.length,0)}</div><div class="sc-s">${M.length} months</div></div>
+<div class="sc"><div class="sc-l">Projects</div><div class="sc-n" style="color:var(--vi)">3</div><div class="sc-s">Options · StatArb · Risk</div></div>`;
+const tags=['all','math','code','finance','ml','project','interview'];
+document.getElementById('PL').innerHTML=tags.map(t=>`<button class="pl ${fi===t?'on':''}" onclick="sf('${t}')">${t==='all'?'All':t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+rp();rsb(s,pc);rmo();rrt();rrs();rdws()}
 
 function rp(){const s=ss();
-document.getElementById('PW').innerHTML=P.map(p=>{const ps=s.ps[p.id];const pp=ps.t?Math.round(ps.d/ps.t*100):0;
-const wh=p.ws.map(w=>{let ts=w.ts;if(fi!=='all')ts=ts.filter(tk=>tk.g===fi);if(se)ts=ts.filter(tk=>tk.t.toLowerCase().includes(se)||(tk.p&&tk.p.toLowerCase().includes(se)));if(!ts.length)return'';
-const wd=ts.filter(tk=>{const ri=w.ts.indexOf(tk);return ck(w.id+'-'+ri);}).length;const wp=ts.length?Math.round(wd/ts.length*100):0;
-const wc=wp===100?cv2(p.c):wp>0?'var(--amb)':'var(--t4)';
-const th=ts.map(tk=>{const ri=w.ts.indexOf(tk);const id=w.id+'-'+ri;const c=ck(id);
-return`<div class="tk ${c?'dn':''}" onclick="tg('${id}')"><div class="ck ${c?'on':''}"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tb2"><div class="tt2">${tk.t}</div><div class="tr2"><span class="tg tg-${tk.g}">${tk.g}</span><span>${tk.h}h</span>${tk.p?`<span class="tp">${tk.p}</span>`:''}</div></div></div>`;}).join('');
-return`<div class="wk"><div class="wb" onclick="tw('${w.id}')"><div class="d2" style="background:${cv2(p.c)}"></div><div class="ti">${w.t}</div><div class="da">${w.d}</div><div class="wp" style="color:${wc}">${wp}%</div><div class="wa ${oW[w.id]?'op':''}" id="wa-${w.id}">▾</div></div><div class="wc ${oW[w.id]?'sh':''}" id="wb-${w.id}">${th}</div></div>`;}).filter(Boolean).join('');
+document.getElementById('PW').innerHTML=M.map(m=>{const ps=s.ps[m.id];const pp=ps.t?Math.round(ps.d/ps.t*100):0;
+const wh=m.weeks.map(w=>{let ts=w.tasks;if(fi!=='all')ts=ts.filter(tk=>tk.g===fi);if(se)ts=ts.filter(tk=>tk.t.toLowerCase().includes(se)||(tk.ds&&tk.ds.toLowerCase().includes(se)));if(!ts.length)return'';
+const wd=ts.filter(tk=>{const ri=w.tasks.indexOf(tk);return ck(w.id+'-'+ri)}).length;const wp=ts.length?Math.round(wd/ts.length*100):0;
+const wc=wp===100?cv2(m.color):wp>0?'var(--am)':'var(--t4)';
+const resh=w.res?`<div class="wk-res">📚 ${w.res.map(r=>`<a href="${r.u}" target="_blank">${r.n}</a>`).join(' · ')}</div>`:'';
+const th=ts.map(tk=>{const ri=w.tasks.indexOf(tk);const id=w.id+'-'+ri;const c=ck(id);
+return`<div class="tk ${c?'dn':''}" onclick="tg('${id}')"><div class="ck ${c?'on':''}"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tkb"><div class="tkt">${tk.t}</div>${tk.ds?`<div class="tkd">${tk.ds.substring(0,120)}${tk.ds.length>120?'...':''}</div>`:''}<div class="tkm"><span class="tg tg-${tk.g}">${tk.g}</span><span class="blk blk-${tk.bk}">${tk.bk}</span><span>${tk.dy}</span><span>${tk.h}h</span></div></div></div>`}).join('');
+return`<div class="wk"><div class="wk-bar" onclick="tw('${w.id}')"><div class="wd" style="background:${cv2(m.color)}"></div><div class="wt">${w.t}</div><div class="wdt">${w.d}</div><div class="wpc" style="color:${wc}">${wp}%</div><div class="wa ${oW[w.id]?'op':''}" id="wa-${w.id}">▾</div></div><div class="wk-bd ${oW[w.id]?'sh':''}" id="wb-${w.id}">${th}${resh}</div></div>`}).filter(Boolean).join('');
 if(!wh)return'';
-return`<div class="ph" id="ph-${p.id}"><div class="pb" onclick="tp2('${p.id}')"><div class="pi2" style="background:${cd(p.c)};color:${cv2(p.c)}">${p.ic}</div><div class="pi3"><h3>${p.n}</h3><p>${p.d}</p></div><div class="ps2"><div class="bg" style="color:${cv2(p.c)}">${pp}%</div><div class="sm">${ps.d}/${ps.t}</div></div><div class="pa ${oP[p.id]?'op':''}" id="pa-${p.id}">▾</div></div><div class="pc2 ${oP[p.id]?'sh':''}" id="pb-${p.id}">${wh}</div></div>`;}).join('');}
+return`<div class="ph" id="ph-${m.id}"><div class="ph-bar" onclick="tp('${m.id}')"><div class="ph-ic" style="background:${cd2(m.color)};color:${cv2(m.color)}">${m.name.charAt(m.name.indexOf('—')+2)||'M'}</div><div class="ph-if"><h3>${m.name}</h3><p>${m.sub}</p></div><div class="ph-st"><div class="bg" style="color:${cv2(m.color)}">${pp}%</div><div class="sm">${ps.d}/${ps.t}</div></div><div class="ph-ar ${oP[m.id]?'op':''}" id="pa-${m.id}">▾</div></div><div class="ph-bd ${oP[m.id]?'sh':''}" id="pb-${m.id}">${wh}</div></div>`}).join('')}
 
 function rsb(s,pc){
-document.getElementById('SN').innerHTML=`<div class="ng"><div class="nl">Navigation</div>
-<button class="nb ${cv==='dash'?'on':''}" data-v="dash" onclick="go('dash')"><span class="ic">◫</span>Dashboard</button>
-<button class="nb ${cv==='routine'?'on':''}" data-v="routine" onclick="go('routine')"><span class="ic">◷</span>Routine</button>
-<button class="nb ${cv==='resources'?'on':''}" data-v="resources" onclick="go('resources')"><span class="ic">◈</span>Resources</button>
-<button class="nb ${cv==='interview'?'on':''}" data-v="interview" onclick="go('interview')"><span class="ic">◉</span>Interviews</button></div>
-<div class="ng"><div class="nl">Phases</div>${P.map(p=>{const ps=s.ps[p.id];const pp=ps.t?Math.round(ps.d/ps.t*100):0;
-return`<button class="nb" onclick="sp('${p.id}')"><span class="ic" style="color:${cv2(p.c)}">${p.ic}</span><span style="flex:1">${p.n}</span><span class="pc">${pp}%</span></button>`;}).join('')}</div>`;
-rsf(s,pc);}
+document.getElementById('SN').innerHTML=`<div class="ng"><div class="nl">Views</div>
+<button class="nb ${cv==='dash'?'on':''}" data-v="dash" onclick="go('dash')"><span class="ni">◫</span>Dashboard</button>
+<button class="nb ${cv==='daily'?'on':''}" data-v="daily" onclick="go('daily')"><span class="ni">☀</span>Daily</button>
+<button class="nb ${cv==='monthly'?'on':''}" data-v="monthly" onclick="go('monthly')"><span class="ni">☰</span>Monthly</button>
+<button class="nb ${cv==='routine'?'on':''}" data-v="routine" onclick="go('routine')"><span class="ni">◷</span>Routine</button>
+<button class="nb ${cv==='resources'?'on':''}" data-v="resources" onclick="go('resources')"><span class="ni">◈</span>Resources</button></div>
+<div class="ng"><div class="nl">Months</div>${M.map(m=>{const ps=s.ps[m.id];const pp=ps.t?Math.round(ps.d/ps.t*100):0;
+return`<button class="nb" onclick="sp('${m.id}')"><span class="ni" style="color:${cv2(m.color)}">●</span><span style="flex:1">${m.name.split('—')[0].trim()}</span><span class="np">${pp}%</span></button>`}).join('')}</div>`;rsf(s,pc)}
 
-function rsf(s,pc){if(!s){s=ss();pc=s.tot?Math.round(s.dn/s.tot*100):0;}const hp=s.th?Math.round(s.dh/s.th*100):0;
+function rsf(s,pc){if(!s){s=ss();pc=s.tot?Math.round(s.dn/s.tot*100):0}const hp=s.th?Math.round(s.dh/s.th*100):0;
 document.getElementById('SF').innerHTML=`
 <div class="pm"><span class="l">Tasks</span><span class="v">${s.dn}/${s.tot}</span></div><div class="bt"><div class="bf" style="width:${pc}%"></div></div>
 <div class="pm"><span class="l">Hours</span><span class="v">${s.dh}/${s.th}h</span></div><div class="bt"><div class="bf" style="width:${hp}%"></div></div>
-<div class="tt" onclick="tt()"><span>${gt()==='dark'?'☀️ Light':'🌙 Dark'} mode</span><div class="ttr"><div class="ttk"></div></div></div>
-<button class="rl" onclick="ra()">Reset Progress</button>`;}
+<div class="thr" onclick="tt()"><span>${gt()==='dark'?'☀ Light':'🌙 Dark'} mode</span><div class="tgtr"><div class="tgkn"></div></div></div>
+<button class="rst" onclick="ra()">Reset Progress</button>`}
 
-function rr(){document.getElementById('RW').innerHTML=RT.map(r=>`<div class="rc"><div class="tm">${r.t}</div><div class="ac">${r.a}</div><div class="du">${r.d}</div></div>`).join('');}
-function rrs(){document.getElementById('RSW').innerHTML=RS.map(r=>`<div class="rd"><h4><span>${r.i}</span> ${r.c}</h4>${r.its.map(i=>`<div class="ri">${i}</div>`).join('')}</div>`).join('');}
-function ri(){document.getElementById('IW').innerHTML=IT.map(c=>`<div class="ic2" style="border-top:3px solid ${cv2(c.co)}"><h4 style="color:${cv2(c.co)}">${c.c}</h4>${c.its.map(i=>`<div class="ii">• ${i}</div>`).join('')}</div>`).join('');}
+// ============ MONTHLY VIEW ============
+function rmo(){document.getElementById('MW').innerHTML=M.map(m=>{const s=ss().ps[m.id];const pp=s.t?Math.round(s.d/s.t*100):0;
+return`<div class="mo"><h3><span style="color:${cv2(m.color)}">●</span> ${m.name}</h3><div class="msub">${m.sub}</div>
+<div style="margin-bottom:10px"><div class="pm"><span class="l">Progress</span><span class="v" style="color:${cv2(m.color)}">${pp}% — ${s.d}/${s.t} tasks, ${s.dh}/${s.th}h</span></div><div class="bt"><div class="bf" style="width:${pp}%;background:${cv2(m.color)}"></div></div></div>
+${m.goals?`<div class="mgrid">${m.goals.map(g=>`<div class="mgl"><div class="ml" style="color:${g.c}">${g.l}</div><div class="mt">${g.t}</div><div class="mc">✓ ${g.m}</div></div>`).join('')}</div>`:''}</div>`}).join('')}
+
+// ============ DAILY VIEW ============
+function rdws(){const allW=[];M.forEach(m=>m.weeks.forEach(w=>allW.push({id:w.id,t:w.t,d:w.d,color:m.color})));
+if(!dWeek&&allW.length)dWeek=allW[0].id;
+document.getElementById('DWS').innerHTML=allW.map(w=>`<button class="dy-btn ${dWeek===w.id?'on':''}" onclick="setDW('${w.id}')">${w.d}</button>`).join('');rdds();rdd()}
+function rdds(){if(!dWeek)return;let w=null;M.forEach(m=>m.weeks.forEach(wk=>{if(wk.id===dWeek)w=wk}));if(!w)return;
+const days=[...new Set(w.tasks.map(t=>t.dy))];if(!dDay||!days.includes(dDay))dDay=days[0];
+document.getElementById('DDS').innerHTML=days.map(d=>`<button class="dy-btn ${dDay===d?'on':''}" onclick="setDD('${d}')">${d}</button>`).join('')}
+function rdd(){if(!dWeek||!dDay){document.getElementById('DW').innerHTML='';return}
+let w=null,mc=null;M.forEach(m=>m.weeks.forEach(wk=>{if(wk.id===dWeek){w=wk;mc=m.color}}));if(!w)return;
+const dts=w.tasks.filter(t=>t.dy===dDay);
+const blocks=['theory','build','apply'];
+document.getElementById('DW').innerHTML=`<div style="margin-bottom:12px;font-size:.82rem;font-weight:600">${w.t} — ${dDay}</div>`+
+blocks.map(bk=>{const bts=dts.filter(t=>t.bk===bk);if(!bts.length)return'';
+const label=bk==='theory'?'🧠 Theory (1.5h)':bk==='build'?'💻 Build (1.5h)':'🔬 Apply (1h)';
+return bts.map(tk=>{const ri=w.tasks.indexOf(tk);const id=w.id+'-'+ri;const c=ck(id);
+return`<div class="dy-blk" style="border-left:3px solid ${cv2(mc)};opacity:${c?.4:1};cursor:pointer" onclick="tg('${id}')">
+<h4><span class="blk blk-${bk}">${label}</span> <span class="tg tg-${tk.g}">${tk.g}</span> <span style="font-size:.65rem;color:var(--t4);font-weight:400">${tk.h}h</span></h4>
+<div style="font-size:.8rem;font-weight:600;margin-top:4px">${tk.t}</div>
+${tk.ds?`<div class="dy-desc">${tk.ds}</div>`:''}
+${tk.cd?`<div class="dy-code"><pre style="margin:0;white-space:pre-wrap;font-size:.62rem">${tk.cd}</pre></div>`:''}
+</div>`}).join('')}).join('')}
+
+function rrt(){document.getElementById('RW').innerHTML=RT.map(r=>`<div class="rtc"><div class="rtm">${r.t}</div><div class="rta">${r.a}</div><div class="rtd">${r.d}</div></div>`).join('')}
+function rrs(){document.getElementById('RSW').innerHTML=RS.map(r=>`<div class="rc"><h4><span>${r.i}</span> ${r.c}</h4>${r.its.map(i=>`<div class="ri">${i}</div>`).join('')}</div>`).join('')}
+
 R();
 </script>
 </body>
